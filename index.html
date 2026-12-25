@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科研绘图图谱 · 配色色卡库</title>
+<meta name="description" content="个人版科研绘图图谱与学术配色色卡库：顶刊配色、图表结构、取色器与我的配色，全部离线可用。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 色觉模拟滤镜 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="cvd-protan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="cvd-deutan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="cvd-tritan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#palettes" data-nav="palettes">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text">
+        <strong>科研绘图图谱</strong>
+        <small>Colour Atlas · 配色色卡库</small>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <button class="tab active" data-view="palettes">配色色卡库</button>
+      <button class="tab" data-view="figures">绘图图谱</button>
+      <button class="tab" data-view="picker">取色器</button>
+      <button class="tab" data-view="mine">我的配色<span class="tab-badge" id="mineCount" hidden>0</span></button>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
+      <span class="theme-ico" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ═══════════ 配色色卡库 ═══════════ -->
+  <section class="view active" id="view-palettes">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">RESEARCH FIGURE ATLAS &amp; PALETTE LIBRARY</p>
+        <h1>把顶刊里的配色与图表，<br>收进自己的科研工作台。</h1>
+        <p class="hero-sub">参考 Xplore-LAB 科研绘图图谱 与 Academic Color 学术配色库而建：一套色卡、一张图谱、一个取色器，全部保存到本地、离线可用。</p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>配色色卡库 <span class="count" id="palCount"></span></h2>
+        <p>点击色块复制 HEX，点开卡片查看图表预览与多语言代码。</p>
+      </div>
+    </div>
+
+    <div class="toolbar card">
+      <div class="search-wrap">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+        <input id="palSearch" type="search" placeholder="搜索色卡名称、期刊、标签…" autocomplete="off">
+      </div>
+      <div class="seg" id="palTypeSeg" role="group" aria-label="色卡类型">
+        <button data-type="all" class="active">全部</button>
+        <button data-type="categorical">分类色</button>
+        <button data-type="sequential">顺序色</button>
+        <button data-type="diverging">发散色</button>
+      </div>
+      <div class="chips" id="palTagChips"></div>
+    </div>
+
+    <div class="grid palette-grid" id="paletteGrid"></div>
+    <div class="empty" id="palEmpty" hidden>没有匹配的色卡，换个关键词或筛选条件试试。</div>
+  </section>
+
+  <!-- ═══════════ 绘图图谱 ═══════════ -->
+  <section class="view" id="view-figures">
+    <div class="section-head">
+      <div>
+        <h2>科研绘图图谱 <span class="count" id="figCount"></span></h2>
+        <p>24 种论文常见图表，实时套用你选的色卡；点开卡片查看适用场景、设计要点与 Python 代码。</p>
+      </div>
+    </div>
+
+    <div class="atlas-bar card">
+      <div class="cur-pal">
+        <span class="label">当前色卡</span>
+        <select id="curSelect" aria-label="选择当前色卡"></select>
+        <span class="cur-stripe" id="curStripe"></span>
+      </div>
+      <div class="cvd-wrap">
+        <span class="label">色觉模拟</span>
+        <div class="seg" id="cvdSeg" role="group" aria-label="色觉模拟">
+          <button data-cvd="none" class="active">原彩</button>
+          <button data-cvd="protan">红色盲</button>
+          <button data-cvd="deutan">绿色盲</button>
+          <button data-cvd="tritan">蓝黄盲</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar card">
+      <div class="chips" id="figCatChips"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+        <input id="figSearch" type="search" placeholder="搜索图表，如 热图 / 生存 / 占比…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="grid fig-grid" id="figureGrid"></div>
+    <div class="empty" id="figEmpty" hidden>没有找到匹配的图表。</div>
+  </section>
+
+  <!-- ═══════════ 图片取色器 ═══════════ -->
+  <section class="view" id="view-picker">
+    <div class="section-head">
+      <div>
+        <h2>图片取色器</h2>
+        <p>上传论文插图、显微照片或任意图片：点击画布精确取色，或一键提取主色并保存为配色。图片只在浏览器本地处理。</p>
+      </div>
+    </div>
+
+    <div class="picker-grid">
+      <div class="card picker-left">
+        <div class="dropzone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="5"/><circle cx="17" cy="20" r="3.2"/><path d="M10 33 20 24l7 6 4-4 9 7"/></svg>
+          </div>
+          <p><strong>拖拽图片到这里</strong>，或点击选择文件</p>
+          <span>支持 JPG / PNG / WebP / GIF，最大 20 MB</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap" hidden>
+          <canvas id="pickCanvas"></canvas>
+          <div class="canvas-tools">
+            <button class="btn ghost small" id="resetImg">更换图片</button>
+            <span class="hint">点击图片任意位置取色</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card picker-right">
+        <div class="picked-block">
+          <span class="label">当前颜色</span>
+          <div class="picked-row">
+            <div class="picked-swatch" id="pickedSwatch"></div>
+            <div>
+              <code class="picked-hex" id="pickedHex">#FFFFFF</code>
+              <p class="picked-sub" id="pickedRgb">rgb(255, 255, 255)</p>
+            </div>
+            <button class="btn small" id="copyPicked">复制 HEX</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head">
+            <span class="label">提取主色</span>
+            <button class="btn small" id="extractBtn" disabled>提取主色</button>
+          </div>
+          <div class="dom-colors" id="domColors">
+            <p class="hint">上传图片后可一键提取 3–8 个代表色。</p>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head">
+            <span class="label">取色历史</span>
+            <button class="btn ghost small" id="clearHistory">清空</button>
+          </div>
+          <div class="history" id="history"><p class="hint">还没有取色记录。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 我的配色 ═══════════ -->
+  <section class="view" id="view-mine">
+    <div class="section-head">
+      <div>
+        <h2>我的配色 <span class="count" id="mineTitleCount"></span></h2>
+        <p>把常用配色存在浏览器本地（localStorage），可编辑、可套用到图谱，也能导出为 JSON 备份。</p>
+      </div>
+      <button class="btn ghost" id="exportMine">导出 JSON</button>
+    </div>
+
+    <div class="card builder">
+      <div class="builder-head">
+        <h3>新建配色</h3>
+        <span class="hint">从下方取色添加颜色，或随机生成一组灵感色。</span>
+      </div>
+      <div class="builder-row">
+        <input id="newName" type="text" maxlength="40" placeholder="配色名称，如：我的主图配色">
+        <button class="btn ghost" id="randBtn">随机生成</button>
+        <button class="btn ghost" id="clearDraft">清空</button>
+      </div>
+      <div class="draft" id="draftSwatches"></div>
+      <div class="builder-row">
+        <label class="color-pick">
+          <input type="color" id="addColor" value="#2A6F97" aria-label="选择颜色">
+          <span>选一个颜色</span>
+        </label>
+        <button class="btn" id="addColorBtn">添加颜色</button>
+        <span class="hint">也可以点色卡卡片上的「＋」一键收藏整套配色。</span>
+      </div>
+      <div class="builder-row">
+        <button class="btn primary" id="saveDraft">保存到我的配色</button>
+      </div>
+    </div>
+
+    <div class="grid palette-grid" id="mineGrid"></div>
+    <div class="empty" id="mineEmpty" hidden>还没有保存的配色。点上方「随机生成」试试，或在色卡库收藏喜欢的配色。</div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>科研绘图图谱 · 配色色卡库 <span>·</span> 灵感来自 Xplore-LAB 科研绘图图谱 与 Academic Color 学术配色库</p>
+  <p class="foot-small">数据全部保存在本机浏览器；色卡 HEX 值来自 ggsci / ColorBrewer / matplotlib / Paul Tol / Okabe–Ito 等公开配色资料。</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="figures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

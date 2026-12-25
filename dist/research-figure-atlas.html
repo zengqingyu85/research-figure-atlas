@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科研绘图图谱 · 配色色卡库</title>
+<meta name="description" content="个人版科研绘图图谱与学术配色色卡库：顶刊配色、图表结构、取色器与我的配色，全部离线可用。">
+<style>
+/* 科研绘图图谱 · 配色色卡库 —— 样式 */
+:root {
+  --bg: #f4f1ea;
+  --bg-2: #eae5da;
+  --panel: #fffdf9;
+  --panel-2: #f8f5ef;
+  --ink: #1c1a16;
+  --ink-2: #3b372f;
+  --muted: #7b7467;
+  --line: rgba(28, 24, 16, .11);
+  --line-2: rgba(28, 24, 16, .06);
+  --accent: #27466f;
+  --accent-2: #1d3557;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(39, 70, 111, .09);
+  --shadow: 0 1px 2px rgba(30, 24, 12, .04), 0 14px 32px -18px rgba(30, 24, 12, .22);
+  --shadow-lift: 0 2px 4px rgba(30, 24, 12, .05), 0 22px 40px -20px rgba(30, 24, 12, .3);
+  --radius: 16px;
+  --hero-grad: radial-gradient(120% 140% at 100% 0%, rgba(230, 75, 53, .12), transparent 50%), radial-gradient(110% 130% at 0% 100%, rgba(0, 160, 135, .1), transparent 45%);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Cascadia Code", monospace;
+}
+[data-theme="dark"] {
+  --bg: #101215;
+  --bg-2: #16191d;
+  --panel: #1a1d22;
+  --panel-2: #22262c;
+  --ink: #ece9e1;
+  --ink-2: #cfcac0;
+  --muted: #908a7e;
+  --line: rgba(255, 255, 255, .11);
+  --line-2: rgba(255, 255, 255, .06);
+  --accent: #9dbdf0;
+  --accent-2: #b9d2f6;
+  --accent-ink: #0e1520;
+  --accent-soft: rgba(157, 189, 240, .12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -18px rgba(0, 0, 0, .7);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 22px 40px -20px rgba(0, 0, 0, .8);
+  --hero-grad: radial-gradient(120% 140% at 100% 0%, rgba(230, 75, 53, .16), transparent 50%), radial-gradient(110% 130% at 0% 100%, rgba(0, 190, 160, .12), transparent 45%);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background-image: radial-gradient(rgba(0, 0, 0, .028) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ───────────── Topbar ───────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+.brand-mark {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 2px;
+  background: var(--ink);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .35);
+}
+.brand-mark i { border-radius: 2px; }
+.brand-mark i:nth-child(1) { background: #e64b35; }
+.brand-mark i:nth-child(2) { background: #4dbbd5; }
+.brand-mark i:nth-child(3) { background: #f0c05a; }
+.brand-mark i:nth-child(4) { background: #3c5488; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+.brand-text small { font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin-left: auto;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { background: var(--ink); color: var(--bg); font-weight: 600; }
+.tab-badge {
+  display: inline-grid; place-items: center;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 10.5px; font-weight: 700;
+}
+.tab.active .tab-badge { background: rgba(255, 255, 255, .22); color: inherit; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: inline-grid; place-items: center;
+  flex-shrink: 0;
+  transition: transform .15s, border-color .15s;
+}
+.icon-btn:hover { border-color: var(--ink); transform: rotate(12deg); }
+.theme-ico {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset -4px -2px 0 0 var(--panel);
+  display: block;
+}
+[data-theme="dark"] .theme-ico { box-shadow: 0 0 0 2px var(--panel), 0 0 8px var(--ink); background: var(--ink); }
+
+/* ───────────── Layout ───────────── */
+main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; }
+.view { display: none; }
+.view.active { display: block; animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 34px 0 16px;
+}
+.section-head h2 { font-family: var(--font-display); font-size: 25px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; }
+.section-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.count {
+  font-family: var(--font-sans);
+  font-size: 11.5px; font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  position: relative; top: -3px;
+  letter-spacing: .02em;
+}
+
+/* ───────────── Hero ───────────── */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 36px;
+  align-items: center;
+  padding: 42px 40px 38px;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: var(--panel) var(--hero-grad);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.hero-sub { margin-top: 16px; color: var(--muted); font-size: 14.5px; max-width: 52ch; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 26px; }
+.stat { display: flex; flex-direction: column; gap: 1px; }
+.stat b { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 700; }
+.stat span { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+.stat + .stat { padding-left: 26px; border-left: 1px solid var(--line); }
+
+.hero-art {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  transform: rotate(-2.5deg);
+  padding: 6px;
+}
+.hero-tile {
+  border-radius: 12px;
+  aspect-ratio: 1 / 1.08;
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .1);
+  position: relative;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.hero-tile:hover { transform: translateY(-4px) scale(1.03); }
+.hero-tile:nth-child(4n + 1) { transform: translateY(6px); }
+.hero-tile:nth-child(4n + 4) { transform: translateY(-4px); }
+.hero-tile::after {
+  content: attr(data-hex);
+  position: absolute; left: 8px; bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .02em;
+  opacity: 0;
+  transition: opacity .2s;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+}
+.hero-tile:hover::after { opacity: .95; }
+
+/* ───────────── Cards & grid ───────────── */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 16px; }
+.palette-grid { grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); }
+.fig-grid { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); }
+
+.pal-card, .fig-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s, border-color .22s;
+  position: relative;
+  overflow: hidden;
+}
+.pal-card:hover, .fig-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.pal-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.pal-card-body { padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.card-head h3 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.card-head .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.type-chip {
+  flex-shrink: 0;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--panel-2);
+}
+.type-chip.t-categorical { color: #2c6a57; background: rgba(44, 106, 87, .09); border-color: transparent; }
+.type-chip.t-sequential { color: #8a5a18; background: rgba(138, 90, 24, .1); border-color: transparent; }
+.type-chip.t-diverging { color: #8c3357; background: rgba(140, 51, 87, .1); border-color: transparent; }
+[data-theme="dark"] .type-chip.t-categorical { color: #7fd1b6; }
+[data-theme="dark"] .type-chip.t-sequential { color: #e7b566; }
+[data-theme="dark"] .type-chip.t-diverging { color: #e59dbd; }
+
+.swatches { display: flex; gap: 0; border-radius: 11px; overflow: hidden; height: 54px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.swatch {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0; padding: 0;
+  position: relative;
+  transition: flex-grow .2s;
+}
+.swatch:hover { flex-grow: 1.5; }
+.swatch .hex {
+  position: absolute; left: 50%; bottom: 5px;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-mono);
+  font-size: 8.5px; letter-spacing: .01em;
+  background: rgba(16, 14, 12, .82); color: #fff;
+  padding: 2px 5px; border-radius: 5px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  white-space: nowrap;
+  z-index: 3;
+}
+.swatch:hover .hex { opacity: 1; transform: translate(-50%, 0); }
+.swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 4; }
+
+.pal-note {
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.6em;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 10.5px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 1px 8px; background: var(--panel-2);
+}
+.tag.hl { color: var(--accent); border-color: transparent; background: var(--accent-soft); font-weight: 600; }
+.tag.good { color: #2e7d55; background: rgba(46, 125, 85, .1); border-color: transparent; }
+[data-theme="dark"] .tag.good { color: #79c79d; }
+
+.card-actions {
+  display: flex; gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-2);
+  background: var(--panel-2);
+  flex-wrap: wrap;
+}
+.mini-btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  transition: border-color .15s, color .15s, background .15s;
+  white-space: nowrap;
+}
+.mini-btn:hover { border-color: var(--ink); color: var(--ink); }
+.mini-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mini-btn.primary:hover { opacity: .88; }
+.mini-btn.icon { padding: 4px 8px; margin-left: auto; }
+.mini-btn.faved { color: #b06d10; border-color: rgba(176, 109, 16, .35); background: rgba(176, 109, 16, .08); }
+[data-theme="dark"] .mini-btn.faved { color: #edb85d; }
+
+/* ───────────── Toolbar ───────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1 1 220px;
+  max-width: 340px;
+  padding: 0 12px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-wrap svg { width: 15px; height: 15px; fill: none; stroke: var(--muted); stroke-width: 1.7; stroke-linecap: round; flex-shrink: 0; }
+.search-wrap input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 13px; }
+.search-wrap input::placeholder { color: var(--muted); }
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.seg button {
+  border: 0; background: transparent;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.seg button:hover { color: var(--ink); }
+.seg button.active { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  transition: all .15s;
+  white-space: nowrap;
+}
+.chip:hover { color: var(--ink); border-color: var(--ink); }
+.chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+/* ───────────── Atlas bar ───────────── */
+.atlas-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 66px;
+  z-index: 30;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.cur-pal, .cvd-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.cur-pal select {
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  max-width: 230px;
+}
+.cur-pal select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.cur-stripe {
+  display: inline-flex;
+  height: 22px; width: 150px;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.cur-stripe i { flex: 1; }
+.cvd-wrap { margin-left: auto; }
+
+/* ───────────── Figure cards ───────────── */
+.fig-card { cursor: pointer; }
+.fig-preview {
+  padding: 14px 14px 4px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--line-2) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--panel);
+  border-bottom: 1px solid var(--line-2);
+}
+.fig-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fig-svg text { font-family: var(--font-sans); }
+.fig-svg .grid { stroke: currentColor; opacity: .09; stroke-width: 1; }
+.fig-svg .axis { stroke: currentColor; opacity: .32; stroke-width: 1; }
+.fig-meta { padding: 13px 16px 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fig-meta h3 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.fig-meta .en { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.cat-chip {
+  font-size: 10.5px; flex-shrink: 0;
+  color: var(--accent); background: var(--accent-soft);
+  border-radius: 999px; padding: 2px 8px; font-weight: 600;
+}
+.fig-use { padding: 2px 16px 12px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.fig-card .tags { padding: 0 16px 14px; }
+
+body.cvd-protan .fig-svg { filter: url(#cvd-protan); }
+body.cvd-deutan .fig-svg { filter: url(#cvd-deutan); }
+body.cvd-tritan .fig-svg { filter: url(#cvd-tritan); }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 46px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+/* ───────────── Modal ───────────── */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center;
+  padding: 24px;
+}
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(14, 12, 9, .55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: fade .2s;
+}
+.modal-panel {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: min(86vh, 900px);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5);
+  padding: 30px 32px 32px;
+  animation: pop .28s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font-size: 12px;
+  color: var(--muted);
+  z-index: 2;
+}
+.modal-close:hover { color: var(--ink); border-color: var(--ink); }
+
+.md-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-right: 40px; }
+.md-head h2 { font-family: var(--font-display); font-size: 27px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.md-head .en { font-family: var(--font-sans); font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+.md-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.md-note { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 18px; line-height: 1.65; }
+.md-section-title { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin: 22px 0 10px; }
+
+.pm-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.pm-swat { border-radius: 11px; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2); }
+.pm-swat .big { height: 58px; }
+.pm-swat .meta { padding: 6px 8px 7px; }
+.pm-swat .hex { font-family: var(--font-mono); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+.pm-swat .hex button { border: 0; background: transparent; color: var(--muted); padding: 0; font-size: 11px; }
+.pm-swat .hex button:hover { color: var(--ink); }
+.pm-swat .rgb { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+
+.pm-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pm-stat {
+  font-size: 11.5px; color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: var(--panel-2);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.pm-stat b { color: var(--ink); font-weight: 700; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.pm-previews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.pm-prev {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+  padding: 6px 6px 4px;
+}
+.pm-prev .cap { font-size: 10.5px; color: var(--muted); padding: 2px 4px 4px; text-align: center; }
+
+.code-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.code-card { position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); overflow: hidden; }
+.code-card h4 { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; padding: 8px 12px 0; }
+.code-card pre {
+  margin: 0; padding: 8px 12px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre;
+  word-break: normal;
+  color: var(--ink-2);
+  max-height: 190px;
+  overflow: auto;
+}
+.code-card .copy-code {
+  position: absolute; top: 5px; right: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  color: var(--muted);
+}
+.code-card .copy-code:hover { color: var(--ink); border-color: var(--ink); }
+
+.md-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+/* figure detail */
+.fig-hero {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  padding: 18px 20px 10px;
+  margin: 16px 0 18px;
+}
+.fig-hero .fig-svg { max-height: 300px; margin: 0 auto; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.info-item h4 { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+.info-item p, .info-item li { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+.info-item ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 3px; }
+.info-item.wide { grid-column: 1 / -1; }
+
+/* ───────────── Picker ───────────── */
+.picker-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; align-items: start; }
+.picker-left { padding: 16px; }
+.dropzone {
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  padding: 54px 20px;
+  text-align: center;
+  background: var(--panel-2);
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.dz-icon svg { width: 46px; height: 46px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 8px; }
+.dropzone p { font-size: 14px; }
+.dropzone span { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.canvas-wrap { text-align: center; }
+#pickCanvas {
+  max-width: 100%;
+  max-height: 62vh;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  cursor: crosshair;
+  display: block;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+.canvas-tools { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 10px; }
+
+.picker-right { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.picked-block .label, .panel-block .label { display: block; margin-bottom: 8px; }
+.picked-row { display: flex; align-items: center; gap: 12px; }
+.picked-swatch {
+  width: 54px; height: 54px; border-radius: 13px;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.picked-hex { font-family: var(--font-mono); font-size: 16px; font-weight: 700; display: block; }
+.picked-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+.picked-row .btn { margin-left: auto; }
+.panel-block { border-top: 1px solid var(--line-2); padding-top: 14px; }
+.block-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.block-head .label { margin-bottom: 0; }
+.dom-colors { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; align-items: center; }
+.dom-colors .hint, .history .hint { color: var(--muted); font-size: 12px; }
+.dom-swatch {
+  width: 38px; height: 38px; border-radius: 9px;
+  border: 1px solid var(--line);
+  position: relative;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.dom-swatch:hover { transform: translateY(-2px); }
+.dom-swatch::after {
+  content: attr(data-hex);
+  position: absolute; left: 50%; top: calc(100% + 4px);
+  transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 8.5px;
+  background: var(--ink); color: var(--bg);
+  padding: 1px 4px; border-radius: 4px;
+  opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; white-space: nowrap;
+}
+.dom-swatch:hover::after { opacity: 1; }
+.history { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.his-dot { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--line); cursor: pointer; transition: transform .15s; }
+.his-dot:hover { transform: scale(1.15); }
+
+/* ───────────── Buttons ───────────── */
+.btn {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 9px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: opacity .15s, transform .15s, background .15s;
+  white-space: nowrap;
+}
+.btn:hover { opacity: .86; }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.small { padding: 4px 10px; font-size: 11.5px; border-radius: 8px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.hint { font-size: 12px; color: var(--muted); }
+
+/* ───────────── Mine / builder ───────────── */
+.builder { padding: 20px 22px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 14px; }
+.builder-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.builder-head h3 { font-size: 15px; font-weight: 700; }
+.builder-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.builder-row input[type="text"] {
+  flex: 1 1 220px;
+  max-width: 340px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 0 12px;
+  font-size: 13px;
+  outline: none;
+}
+.builder-row input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.draft { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; align-items: center; padding: 6px; border: 1px dashed var(--line); border-radius: 12px; background: var(--panel-2); }
+.draft .hint { padding: 0 6px; }
+.draft-chip {
+  width: 46px; height: 38px; border-radius: 9px; border: 1px solid var(--line);
+  position: relative; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.draft-chip button {
+  position: absolute; top: -6px; right: -6px;
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 0; background: var(--ink); color: var(--bg);
+  font-size: 9px; line-height: 1; display: grid; place-items: center; padding: 0;
+  opacity: 0; transition: opacity .15s;
+}
+.draft-chip:hover button { opacity: 1; }
+.color-pick {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 9px; padding: 4px 10px 4px 5px; cursor: pointer;
+}
+.color-pick input { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* ───────────── Toast / footer ───────────── */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 100;
+  transform: translate(-50%, 16px);
+  background: var(--ink); color: var(--bg);
+  padding: 9px 16px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .5);
+  max-width: 86vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.foot { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 12px; }
+.foot p { display: flex; flex-wrap: wrap; gap: 6px; }
+.foot-small { margin-top: 4px; opacity: .75; font-size: 11px; }
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; padding: 30px 26px; gap: 24px; }
+  .hero-art { max-width: 420px; }
+  .picker-grid { grid-template-columns: 1fr; }
+  .pm-previews { grid-template-columns: repeat(2, 1fr); }
+  .code-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; padding: 10px 16px; gap: 10px; }
+  .tabs { order: 3; margin-left: 0; width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .icon-btn { margin-left: auto; }
+  main { padding: 18px 14px 48px; }
+  .hero { padding: 24px 20px; border-radius: 20px; }
+  .hero-stats { gap: 16px; }
+  .stat + .stat { padding-left: 16px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 26px; }
+  .atlas-bar { position: static; }
+  .cvd-wrap { margin-left: 0; }
+  .cur-stripe { width: 110px; }
+  .toolbar { align-items: stretch; }
+  .search-wrap { max-width: none; }
+  .info-grid { grid-template-columns: 1fr; }
+  .modal { padding: 10px; }
+  .modal-panel { padding: 22px 18px 24px; border-radius: 18px; max-height: 92vh; }
+  .md-head h2 { font-size: 22px; }
+  .pm-previews { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- 色觉模拟滤镜 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="cvd-protan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="cvd-deutan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="cvd-tritan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#palettes" data-nav="palettes">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text">
+        <strong>科研绘图图谱</strong>
+        <small>Colour Atlas · 配色色卡库</small>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <button class="tab active" data-view="palettes">配色色卡库</button>
+      <button class="tab" data-view="figures">绘图图谱</button>
+      <button class="tab" data-view="picker">取色器</button>
+      <button class="tab" data-view="mine">我的配色<span class="tab-badge" id="mineCount" hidden>0</span></button>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
+      <span class="theme-ico" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ═══════════ 配色色卡库 ═══════════ -->
+  <section class="view active" id="view-palettes">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">RESEARCH FIGURE ATLAS &amp; PALETTE LIBRARY</p>
+        <h1>把顶刊里的配色与图表，<br>收进自己的科研工作台。</h1>
+        <p class="hero-sub">参考 Xplore-LAB 科研绘图图谱 与 Academic Color 学术配色库而建：一套色卡、一张图谱、一个取色器，全部保存到本地、离线可用。</p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>配色色卡库 <span class="count" id="palCount"></span></h2>
+        <p>点击色块复制 HEX，点开卡片查看图表预览与多语言代码。</p>
+      </div>
+    </div>
+
+    <div class="toolbar card">
+      <div class="search-wrap">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+        <input id="palSearch" type="search" placeholder="搜索色卡名称、期刊、标签…" autocomplete="off">
+      </div>
+      <div class="seg" id="palTypeSeg" role="group" aria-label="色卡类型">
+        <button data-type="all" class="active">全部</button>
+        <button data-type="categorical">分类色</button>
+        <button data-type="sequential">顺序色</button>
+        <button data-type="diverging">发散色</button>
+      </div>
+      <div class="chips" id="palTagChips"></div>
+    </div>
+
+    <div class="grid palette-grid" id="paletteGrid"></div>
+    <div class="empty" id="palEmpty" hidden>没有匹配的色卡，换个关键词或筛选条件试试。</div>
+  </section>
+
+  <!-- ═══════════ 绘图图谱 ═══════════ -->
+  <section class="view" id="view-figures">
+    <div class="section-head">
+      <div>
+        <h2>科研绘图图谱 <span class="count" id="figCount"></span></h2>
+        <p>24 种论文常见图表，实时套用你选的色卡；点开卡片查看适用场景、设计要点与 Python 代码。</p>
+      </div>
+    </div>
+
+    <div class="atlas-bar card">
+      <div class="cur-pal">
+        <span class="label">当前色卡</span>
+        <select id="curSelect" aria-label="选择当前色卡"></select>
+        <span class="cur-stripe" id="curStripe"></span>
+      </div>
+      <div class="cvd-wrap">
+        <span class="label">色觉模拟</span>
+        <div class="seg" id="cvdSeg" role="group" aria-label="色觉模拟">
+          <button data-cvd="none" class="active">原彩</button>
+          <button data-cvd="protan">红色盲</button>
+          <button data-cvd="deutan">绿色盲</button>
+          <button data-cvd="tritan">蓝黄盲</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar card">
+      <div class="chips" id="figCatChips"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+        <input id="figSearch" type="search" placeholder="搜索图表，如 热图 / 生存 / 占比…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="grid fig-grid" id="figureGrid"></div>
+    <div class="empty" id="figEmpty" hidden>没有找到匹配的图表。</div>
+  </section>
+
+  <!-- ═══════════ 图片取色器 ═══════════ -->
+  <section class="view" id="view-picker">
+    <div class="section-head">
+      <div>
+        <h2>图片取色器</h2>
+        <p>上传论文插图、显微照片或任意图片：点击画布精确取色，或一键提取主色并保存为配色。图片只在浏览器本地处理。</p>
+      </div>
+    </div>
+
+    <div class="picker-grid">
+      <div class="card picker-left">
+        <div class="dropzone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="5"/><circle cx="17" cy="20" r="3.2"/><path d="M10 33 20 24l7 6 4-4 9 7"/></svg>
+          </div>
+          <p><strong>拖拽图片到这里</strong>，或点击选择文件</p>
+          <span>支持 JPG / PNG / WebP / GIF，最大 20 MB</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap" hidden>
+          <canvas id="pickCanvas"></canvas>
+          <div class="canvas-tools">
+            <button class="btn ghost small" id="resetImg">更换图片</button>
+            <span class="hint">点击图片任意位置取色</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card picker-right">
+        <div class="picked-block">
+          <span class="label">当前颜色</span>
+          <div class="picked-row">
+            <div class="picked-swatch" id="pickedSwatch"></div>
+            <div>
+              <code class="picked-hex" id="pickedHex">#FFFFFF</code>
+              <p class="picked-sub" id="pickedRgb">rgb(255, 255, 255)</p>
+            </div>
+            <button class="btn small" id="copyPicked">复制 HEX</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head">
+            <span class="label">提取主色</span>
+            <button class="btn small" id="extractBtn" disabled>提取主色</button>
+          </div>
+          <div class="dom-colors" id="domColors">
+            <p class="hint">上传图片后可一键提取 3–8 个代表色。</p>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head">
+            <span class="label">取色历史</span>
+            <button class="btn ghost small" id="clearHistory">清空</button>
+          </div>
+          <div class="history" id="history"><p class="hint">还没有取色记录。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 我的配色 ═══════════ -->
+  <section class="view" id="view-mine">
+    <div class="section-head">
+      <div>
+        <h2>我的配色 <span class="count" id="mineTitleCount"></span></h2>
+        <p>把常用配色存在浏览器本地（localStorage），可编辑、可套用到图谱，也能导出为 JSON 备份。</p>
+      </div>
+      <button class="btn ghost" id="exportMine">导出 JSON</button>
+    </div>
+
+    <div class="card builder">
+      <div class="builder-head">
+        <h3>新建配色</h3>
+        <span class="hint">从下方取色添加颜色，或随机生成一组灵感色。</span>
+      </div>
+      <div class="builder-row">
+        <input id="newName" type="text" maxlength="40" placeholder="配色名称，如：我的主图配色">
+        <button class="btn ghost" id="randBtn">随机生成</button>
+        <button class="btn ghost" id="clearDraft">清空</button>
+      </div>
+      <div class="draft" id="draftSwatches"></div>
+      <div class="builder-row">
+        <label class="color-pick">
+          <input type="color" id="addColor" value="#2A6F97" aria-label="选择颜色">
+          <span>选一个颜色</span>
+        </label>
+        <button class="btn" id="addColorBtn">添加颜色</button>
+        <span class="hint">也可以点色卡卡片上的「＋」一键收藏整套配色。</span>
+      </div>
+      <div class="builder-row">
+        <button class="btn primary" id="saveDraft">保存到我的配色</button>
+      </div>
+    </div>
+
+    <div class="grid palette-grid" id="mineGrid"></div>
+    <div class="empty" id="mineEmpty" hidden>还没有保存的配色。点上方「随机生成」试试，或在色卡库收藏喜欢的配色。</div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>科研绘图图谱 · 配色色卡库 <span>·</span> 灵感来自 Xplore-LAB 科研绘图图谱 与 Academic Color 学术配色库</p>
+  <p class="foot-small">数据全部保存在本机浏览器；色卡 HEX 值来自 ggsci / ColorBrewer / matplotlib / Paul Tol / Okabe–Ito 等公开配色资料。</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 科研绘图图谱 · 配色色卡库 —— 数据层
+ * PALETTES: 色卡（分类色 / 顺序色 / 发散色）
+ * FIGURES : 科研图表图谱（含适配色卡类型与绘图建议）
+ */
+
+const PALETTES = [
+  /* ───────────── 顶刊期刊配色 ───────────── */
+  {
+    id: 'npg', name: 'Nature (NPG)', zh: '自然 · NPG 配色', type: 'categorical',
+    tags: ['顶刊', '高对比'], source: 'ggsci · Nature Publishing Group',
+    note: 'Nature 系期刊图表中最常见的十色组合。红、蓝、青对比强，适合 2–8 个类别的分组比较。',
+    colors: ['#E64B35', '#4DBBD5', '#00A087', '#3C5488', '#F39B7F', '#8491B4', '#91D1C2', '#DC0000', '#7E6148', '#B09C85']
+  },
+  {
+    id: 'science', name: 'Science (AAAS)', zh: '科学 · AAAS 配色', type: 'categorical',
+    tags: ['顶刊', '沉稳'], source: 'ggsci · AAAS Science',
+    note: 'Science 期刊的十色方案，深蓝与玫红为主色，整体饱和而不刺眼。',
+    colors: ['#3B4992', '#EE0000', '#008B45', '#631879', '#008280', '#BB0021', '#5F559B', '#A20056', '#808180', '#1B1919']
+  },
+  {
+    id: 'lancet', name: 'The Lancet 柳叶刀', zh: '柳叶刀配色', type: 'categorical',
+    tags: ['顶刊', '医学'], source: 'ggsci · The Lancet',
+    note: '柳叶刀经典九色，蓝、红、绿、紫交替，常用于生存曲线与亚组分析。',
+    colors: ['#00468B', '#ED0000', '#42B540', '#0099B4', '#925E9F', '#FDAF91', '#AD002A', '#ADB6B6', '#1B1919']
+  },
+  {
+    id: 'nejm', name: 'NEJM 新英格兰', zh: '新英格兰医学杂志配色', type: 'categorical',
+    tags: ['顶刊', '医学'], source: 'ggsci · New England Journal of Medicine',
+    note: 'NEJM 八色方案，色彩温和、明度层次清晰，适合临床试验类多组图表。',
+    colors: ['#BC3C29', '#0072B5', '#E18727', '#20854E', '#7876B1', '#6F99AD', '#FFDC91', '#EE4C97']
+  },
+  {
+    id: 'jama', name: 'JAMA', zh: '美国医学会杂志配色', type: 'categorical',
+    tags: ['顶刊', '医学'], source: 'ggsci · JAMA',
+    note: '低饱和、灰调为主的七色组合，排版克制，适合长表格与多面板图。',
+    colors: ['#374E55', '#DF8F44', '#00A1D5', '#B24745', '#79AF97', '#6A6599', '#80796B']
+  },
+  {
+    id: 'jco', name: 'JCO 临床肿瘤学', zh: '临床肿瘤学期刊配色', type: 'categorical',
+    tags: ['顶刊', '医学'], source: 'ggsci · Journal of Clinical Oncology',
+    note: 'JCO 十色，蓝黄为主、红灰点缀，信息密度大时依然可读。',
+    colors: ['#0073C2', '#EFC000', '#868686', '#CD534C', '#7AA6DC', '#003C67', '#8F7700', '#3B3B3B', '#A73030', '#4A6990']
+  },
+
+  /* ───────────── 经典绘图库默认 ───────────── */
+  {
+    id: 'd3', name: 'D3 Category10', zh: 'D3 默认十色', type: 'categorical',
+    tags: ['经典', '通用'], source: 'D3.js · Category10',
+    note: '数据可视化领域最常见的默认分类色板，通用、辨识度高。',
+    colors: ['#1F77B4', '#FF7F0E', '#2CA02C', '#D62728', '#9467BD', '#8C564B', '#E377C2', '#7F7F7F', '#BCBD22', '#17BECF']
+  },
+  {
+    id: 'tableau', name: 'Tableau 10', zh: 'Tableau 十色', type: 'categorical',
+    tags: ['经典', '通用', '柔和'], source: 'Tableau · Category 10',
+    note: '比 D3 更柔和、更现代，适合仪表板与多系列报告图。',
+    colors: ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948', '#B07AA1', '#FF9DA7', '#9C755F', '#BAB0AC']
+  },
+  {
+    id: 'ggplot', name: 'ggplot2 默认', zh: 'ggplot2 色相环', type: 'categorical',
+    tags: ['经典', 'R'], source: 'ggplot2 · hue palette',
+    note: 'R 语言 ggplot2 的默认色相环，R 用户零成本复用。',
+    colors: ['#F8766D', '#D89000', '#A3A500', '#39B600', '#00BA38', '#00BFC4', '#00B0F6', '#9590FF', '#E76BF3', '#FF62BC']
+  },
+  {
+    id: 'set1', name: 'ColorBrewer Set1', zh: 'Set1 强对比', type: 'categorical',
+    tags: ['经典', '高对比'], source: 'ColorBrewer 2.0 · Set1',
+    note: '经典定性色板，颜色饱和、区分度极高，适合 3–7 类的柱状与折线图。',
+    colors: ['#E41A1C', '#377EB8', '#4DAF4A', '#984EA3', '#FF7F00', '#FFFF33', '#A65628', '#F781BF', '#999999']
+  },
+  {
+    id: 'set2', name: 'ColorBrewer Set2', zh: 'Set2 柔和', type: 'categorical',
+    tags: ['经典', '柔和'], source: 'ColorBrewer 2.0 · Set2',
+    note: '同一色系的低饱和版本，浅底色下依然清楚，适合面积图与堆叠图。',
+    colors: ['#66C2A5', '#FC8D62', '#8DA0CB', '#E78AC3', '#A6D854', '#FFD92F', '#E5C494', '#B3B3B3']
+  },
+  {
+    id: 'dark2', name: 'ColorBrewer Dark2', zh: 'Dark2 深色', type: 'categorical',
+    tags: ['经典', '印刷友好'], source: 'ColorBrewer 2.0 · Dark2',
+    note: '明度偏低、打印不灰，适合期刊黑白印刷前的彩色稿与海报。',
+    colors: ['#1B9E77', '#D95F02', '#7570B3', '#E7298A', '#66A61E', '#E6AB02', '#A6761D', '#666666']
+  },
+  {
+    id: 'paired', name: 'ColorBrewer Paired', zh: 'Paired 成对配色', type: 'categorical',
+    tags: ['经典', '成对'], source: 'ColorBrewer 2.0 · Paired',
+    note: '十二色两两成对（深/浅），适合「对照–处理」成对出现的数据。',
+    colors: ['#A6CEE3', '#1F78B4', '#B2DF8A', '#33A02C', '#FB9A99', '#E31A1C', '#FDBF6F', '#FF7F00', '#CAB2D6', '#6A3D9A', '#FFFF99', '#B15928']
+  },
+
+  /* ───────────── 色盲友好 ───────────── */
+  {
+    id: 'okabe', name: 'Okabe–Ito', zh: '冈部–伊藤 色盲友好色板', type: 'categorical',
+    tags: ['色盲友好', '通用', '高对比'], source: 'Okabe & Ito (2008) · Nature Methods 推荐',
+    note: '科学界公认的色觉友好方案，对红绿色盲仍可区分，投稿配图首选之一。',
+    colors: ['#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#000000']
+  },
+  {
+    id: 'tolbright', name: 'Paul Tol Bright', zh: 'Paul Tol · 明亮', type: 'categorical',
+    tags: ['色盲友好', '明亮'], source: 'Paul Tol · Technical Note SRON/EPS/TN/09-002',
+    note: '面向出版印刷设计的七色方案，明亮但不刺眼，色盲友好。',
+    colors: ['#4477AA', '#EE6677', '#228833', '#CCBB44', '#66CCEE', '#AA3377', '#BBBBBB']
+  },
+  {
+    id: 'tolmuted', name: 'Paul Tol Muted', zh: 'Paul Tol · 柔和', type: 'categorical',
+    tags: ['色盲友好', '柔和'], source: 'Paul Tol · Technical Note SRON/EPS/TN/09-002',
+    note: '低饱和九色 + 灰色，适合线条密集的多组折线图。',
+    colors: ['#332288', '#88CCEE', '#44AA99', '#117733', '#999933', '#DDCC77', '#CC6677', '#882255', '#AA4499', '#DDDDDD']
+  },
+  {
+    id: 'tolvibrant', name: 'Paul Tol Vibrant', zh: 'Paul Tol · 鲜艳', type: 'categorical',
+    tags: ['色盲友好', '高对比'], source: 'Paul Tol · Technical Note SRON/EPS/TN/09-002',
+    note: '高饱和、高对比的六色方案，适合会议海报与幻灯片。',
+    colors: ['#0077BB', '#33BBEE', '#009988', '#EE7733', '#CC3311', '#EE3377', '#BBBBBB']
+  },
+
+  /* ───────────── 柔和 · 设计感色板 ───────────── */
+  {
+    id: 'morandi', name: '莫兰迪 Morandi', zh: '莫兰迪灰调', type: 'categorical',
+    tags: ['柔和', '高级灰'], source: '原创精选 · 莫兰迪色系',
+    note: '低饱和灰调配色，画面安静克制，适合机制示意图、图形摘要和多面板大图。',
+    colors: ['#8C6F6A', '#A9B4A0', '#C9B79C', '#7F8C9A', '#D5C7B9', '#9E8B8E', '#B6C4B6', '#C7A9A0', '#6E7F80', '#D9CBB8']
+  },
+  {
+    id: 'pastel', name: '马卡龙 Pastel', zh: '马卡龙粉彩', type: 'categorical',
+    tags: ['柔和', '浅色'], source: '原创精选 · 粉彩色系',
+    note: '明亮轻快的粉彩色，适合展示型图表与汇报 PPT，打印时建议加深轮廓线。',
+    colors: ['#F6A6B8', '#F8D77E', '#A9DCD6', '#B9A6E0', '#A9D8A0', '#F4B48B', '#9CC0EA', '#E2CCBD']
+  },
+  {
+    id: 'earth', name: '大地色 Earth', zh: '大地 · 自然色系', type: 'categorical',
+    tags: ['柔和', '自然'], source: '原创精选 · 大地色系',
+    note: '取自土壤、植被与岩石的自然色阶，适合生态、地理、环境方向。',
+    colors: ['#5C4033', '#8B5E3C', '#C19A6B', '#D9C3A5', '#6B7F5E', '#A3B18A', '#B5838D', '#7A9E9F']
+  },
+  {
+    id: 'chinese', name: '中国传统色', zh: '传统色 · 东方色谱', type: 'categorical',
+    tags: ['柔和', '人文'], source: '原创精选 · 中国传统色',
+    note: '朱砂、石青、藤黄、黛、竹青、绛紫等传统色，适合人文社科与综述插图。',
+    colors: ['#C33B2E', '#1685A9', '#F2C230', '#3B3B4F', '#789262', '#8C4356', '#D6ECF0', '#955539']
+  },
+  {
+    id: 'ocean-earth', name: 'Terra Cotta', zh: '海与陶土', type: 'categorical',
+    tags: ['现代', '设计感'], source: 'iid.sh · Color',
+    note: '深青、薄荷、沙黄与陶红的冷暖平衡，适合亮点与基线对照的现代排版。',
+    colors: ['#264653', '#2A9D8F', '#E9C46A', '#F4A261', '#E76F51']
+  },
+  {
+    id: 'mono', name: '黑白灰 Monochrome', zh: '灰度 · 印刷友好', type: 'categorical',
+    tags: ['灰阶', '印刷友好', '色盲友好'], source: '通用 · 灰阶',
+    note: '纯灰阶方案：黑白打印不丢信息，也可用来检查各色在灰度下的明度区分度。',
+    colors: ['#1A1A1A', '#4D4D4D', '#7F7F7F', '#A6A6A6', '#C9C9C9', '#E3E3E3']
+  },
+
+  /* ───────────── 顺序 / 连续渐变色 ───────────── */
+  {
+    id: 'viridis', name: 'Viridis', zh: 'Viridis · 感知均匀', type: 'sequential',
+    tags: ['渐变', '色盲友好', '科学标准'], source: 'matplotlib · perceptually uniform',
+    note: '感知均匀、色盲友好的连续色图，默认热图与等值线图的第一选择。',
+    colors: ['#440154', '#482878', '#3E4A89', '#31688E', '#26828E', '#1F9E89', '#35B779', '#6DCD59', '#B4DE2C', '#FDE725']
+  },
+  {
+    id: 'plasma', name: 'Plasma', zh: 'Plasma · 高对比连续色', type: 'sequential',
+    tags: ['渐变', '色盲友好'], source: 'matplotlib · perceptually uniform',
+    note: '紫–橙–黄高亮渐变，深色背景与投影展示效果极佳。',
+    colors: ['#0D0887', '#46039F', '#7201A8', '#9C179E', '#BD3786', '#D8576B', '#ED7953', '#FB9F3A', '#FDCA26', '#F0F921']
+  },
+  {
+    id: 'inferno', name: 'Inferno', zh: 'Inferno · 火焰连续色', type: 'sequential',
+    tags: ['渐变', '色盲友好'], source: 'matplotlib · perceptually uniform',
+    note: '黑–紫–红–金渐变，暗部层次丰富，适合显微成像与密度热图。',
+    colors: ['#000004', '#1B0C41', '#4A0C6B', '#781C6D', '#A52C60', '#CF4446', '#ED6925', '#FB9B06', '#F7D13D', '#FCFFA4']
+  },
+  {
+    id: 'magma', name: 'Magma', zh: 'Magma · 岩浆连续色', type: 'sequential',
+    tags: ['渐变', '色盲友好'], source: 'matplotlib · perceptually uniform',
+    note: '与 Inferno 同族，粉紫过渡更柔和，适合体渲染与热图。',
+    colors: ['#000004', '#180F3D', '#440F76', '#721F81', '#9E2F7F', '#CD4071', '#F1605D', '#FD9668', '#FECA8D', '#FCFDBF']
+  },
+  {
+    id: 'cividis', name: 'Cividis', zh: 'Cividis · 色觉友好连续色', type: 'sequential',
+    tags: ['渐变', '色盲友好', '印刷友好'], source: 'Nuñez et al. (2018) · PLOS ONE',
+    note: '专为红绿色盲与灰度打印优化的连续色图，适合正式发表的热图。',
+    colors: ['#00204D', '#2B3F6C', '#575D6D', '#7E7A6E', '#A3916D', '#CBB26F', '#F1CF63', '#FEE838']
+  },
+  {
+    id: 'ylorrd', name: 'YlOrRd', zh: '黄–橙–红顺序色', type: 'sequential',
+    tags: ['渐变', '经典'], source: 'ColorBrewer 2.0 · YlOrRd',
+    note: '暖色单极渐变，适合「数值越大越热」的常规热图与区域图。',
+    colors: ['#FFFFCC', '#FFEDA0', '#FED976', '#FEB24C', '#FD8D3C', '#FC4E2A', '#E31A1C', '#BD0026', '#800026']
+  },
+  {
+    id: 'blues', name: 'Blues', zh: '单色蓝顺序色', type: 'sequential',
+    tags: ['渐变', '单色'], source: 'ColorBrewer 2.0 · Blues',
+    note: '单色蓝由浅入深，克制耐看，适合单变量强度与样本覆盖度。',
+    colors: ['#F7FBFF', '#DEEBF7', '#C6DBEF', '#9ECAE1', '#6BAED6', '#4292C6', '#2171B5', '#08519C', '#08306B']
+  },
+  {
+    id: 'greens', name: 'Greens', zh: '单色绿顺序色', type: 'sequential',
+    tags: ['渐变', '单色'], source: 'ColorBrewer 2.0 · Greens',
+    note: '单色绿由浅入深，适合生态、农业与表达量类热图。',
+    colors: ['#F7FCF5', '#E5F5E0', '#C7E9C0', '#A1D99B', '#74C476', '#41AB5D', '#238B45', '#006D2C', '#00441B']
+  },
+  {
+    id: 'ocean', name: '深海 Ocean', zh: '深海渐变', type: 'sequential',
+    tags: ['渐变', '单色', '现代'], source: '原创精选 · 海洋色阶',
+    note: '由深蓝到浅蓝的连续渐变，适合海洋、气候与深度相关主题。',
+    colors: ['#03045E', '#0077B6', '#00B4D8', '#90E0EF', '#CAF0F8']
+  },
+
+  /* ───────────── 发散色 ───────────── */
+  {
+    id: 'rdbu', name: 'RdBu', zh: '红–白–蓝 发散色', type: 'diverging',
+    tags: ['发散', '经典'], source: 'ColorBrewer 2.0 · RdBu',
+    note: '最经典的发散色：以白色为中点，红/蓝表示正负偏离，适合差异表达与相关系数。',
+    colors: ['#67001F', '#B2182B', '#D6604D', '#F4A582', '#FDDBC7', '#F7F7F7', '#D1E5F0', '#92C5DE', '#4393C3', '#2166AC', '#053061']
+  },
+  {
+    id: 'coolwarm', name: 'Coolwarm', zh: '冷暖发散色', type: 'diverging',
+    tags: ['发散', '色盲友好'], source: 'Moreland · matplotlib coolwarm',
+    note: '蓝–灰白–红对称渐变，色盲友好，适合 z-score 与 log2FC 热图。',
+    colors: ['#3B4CC0', '#6788EE', '#9ABBFF', '#C9D7F0', '#EDD8C8', '#F7A889', '#E26952', '#B40426']
+  },
+  {
+    id: 'spectral', name: 'Spectral', zh: '光谱发散色', type: 'diverging',
+    tags: ['发散', '经典'], source: 'ColorBrewer 2.0 · Spectral',
+    note: '红–黄–绿–蓝彩虹式发散，色彩丰富，慎用于需要严格顺序判断的连续量。',
+    colors: ['#9E0142', '#D53E4F', '#F46D43', '#FDAE61', '#FEE08B', '#FFFFBF', '#E6F598', '#ABDDA4', '#66C2A5', '#3288BD', '#5E4FA2']
+  },
+  {
+    id: 'piyg', name: 'PiYG', zh: '粉–绿 发散色', type: 'diverging',
+    tags: ['发散', '经典'], source: 'ColorBrewer 2.0 · PiYG',
+    note: '粉紫到绿的对称发散色，适合上下调基因表达的热图展示。',
+    colors: ['#8E0152', '#C51B7D', '#DE77AE', '#F1B6DA', '#FDE0EF', '#F7F7F7', '#E6F5D0', '#B8E186', '#7FBC41', '#4D9221', '#276419']
+  }
+];
+
+const FIGURE_CATEGORIES = ['全部', '趋势与关系', '比较与分布', '组成与流向', '组学与高维', '统计推断', '网络与结构'];
+
+const FIGURES = [
+  {
+    id: 'line', name: '多序列折线图', en: 'Line chart', cat: '趋势与关系', role: 'categorical',
+    tags: ['趋势', '时间序列'],
+    use: '展示连续变量随时间或有序条件的变化趋势，比较 2–6 个分组/处理。',
+    data: '有序的 x 轴（时间、剂量、阶次）+ 若干数值序列。',
+    tips: ['序列控制在 5–6 条以内，超过时改用小多图', '每条线使用独特标记点而非只靠颜色区分', '在线条末端直接标注名称，替代图例', '误差区间用半透明带（ribbon）而不是上下两条线'],
+    pitfall: '纵轴范围选择要谨慎；不要用彩虹色给无序序列上色。',
+    code: "import matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(3.5, 2.6))\nfor i, (label, y) in enumerate(data.items()):\n    ax.plot(x, y, marker='o', ms=4, lw=1.6, label=label, color=PALETTE[i])\nax.set_xlabel('Time (days)'); ax.set_ylabel('Response')\nax.spines[['top', 'right']].set_visible(False)\nax.legend(frameon=False, fontsize=8)"
+  },
+  {
+    id: 'area', name: '面积图', en: 'Area chart', cat: '趋势与关系', role: 'categorical',
+    tags: ['趋势', '组成'],
+    use: '强调总量或构成随时间的累积变化，适合 2–4 组半透明叠加或堆叠。',
+    data: '有序 x 轴 + 非负数值序列。',
+    tips: ['堆叠时把变化最稳定的系列放在底部', '填充透明度 0.35–0.55，保留描边', '纵轴基线必须为 0', '类别较少时直接标注系列名'],
+    pitfall: '不要用面积图比较无时间顺序的分类；多序列重叠会遮挡信息。',
+    code: "ax.stackplot(x, y1, y2, colors=PALETTE[:2], alpha=.55,\n              labels=['Group A', 'Group B'])\nax.set_xlabel('Week'); ax.set_ylabel('Cumulative count')\nax.legend(frameon=False, loc='upper left')"
+  },
+  {
+    id: 'scatter', name: '散点图', en: 'Scatter plot', cat: '趋势与关系', role: 'categorical',
+    tags: ['关系', '相关'],
+    use: '展示两个连续变量之间的关系、聚类与离群点，可加回归线和置信带。',
+    data: '成对的连续变量 (x, y)，可附加分组标签。',
+    tips: ['点大小 8–28 平方像素，避免过大遮挡', '添加拟合线时同时给出 R² 或 p 值', '分组用颜色 + 形状双重编码', '点超过数百时调低透明度观察密度'],
+    pitfall: '相关不等于因果；避免在无时间信息时连接散点。',
+    code: "for i, (name, g) in enumerate(groups.items()):\n    ax.scatter(g.x, g.y, s=18, alpha=.8, color=PALETTE[i], label=name)\nsns.regplot(data=df, x='x', y='y', scatter=False, ax=ax, color='0.3')\nax.set_xlabel('Variable X'); ax.set_ylabel('Variable Y')\nax.legend(frameon=False)"
+  },
+  {
+    id: 'bubble', name: '气泡图', en: 'Bubble chart', cat: '趋势与关系', role: 'categorical',
+    tags: ['关系', '多变量'],
+    use: '在一张图里同时编码 x、y 与第三维数值（气泡面积），适合地区、年份、类别对比。',
+    data: 'x、y 连续变量 + 一个正值变量映射到气泡大小。',
+    tips: ['面积而非半径映射第三变量', '提供气泡大小图例（如 10 / 50 / 100）', '气泡透明度 0.7 左右', '类别较多时配合直接标注'],
+    pitfall: '气泡过大导致视觉权重压过坐标轴含义；避免超过 3 个变量同时编码。',
+    code: "sizes = (df['value'] / df['value'].max()) * 400\nax.scatter(df.x, df.y, s=sizes, alpha=.7, color=PALETTE[0],\n           edgecolors='white', linewidths=1)\nfor _, r in df.iterrows():\n    ax.annotate(r.label, (r.x, r.y), fontsize=7)"
+  },
+  {
+    id: 'bar', name: '分组柱状图', en: 'Grouped bar chart', cat: '比较与分布', role: 'categorical',
+    tags: ['比较', '分组'],
+    use: '比较多个类别在不同分组（处理/时间点）下的数值，是最常见的定量比较图。',
+    data: '分类变量 × 一个或多个数值系列。',
+    tips: ['柱宽与间距比约 0.7，组内柱子紧邻', '一种颜色一个系列，跨图保持颜色一致', '必要时叠加单个样本散点（jitter）', '基线从 0 开始，误差线注明 SD/SEM/CI'],
+    pitfall: '纵轴截断会造成夸大差异；不要用 3D 柱形。',
+    code: "x = np.arange(len(categories)); w = 0.26\nfor i, (group, vals) in enumerate(series.items()):\n    ax.bar(x + (i - 1) * w, vals, w, color=PALETTE[i], label=group,\n           yerr=err, capsize=2, error_kw=dict(lw=.8))\nax.set_xticks(x, categories); ax.legend(frameon=False)"
+  },
+  {
+    id: 'stacked', name: '堆叠柱状图', en: 'Stacked bar chart', cat: '组成与流向', role: 'categorical',
+    tags: ['组成', '比较'],
+    use: '展示每个类别内部各成分的占比与绝对值之和，适合 2–4 个成分。',
+    data: '分类变量 × 多个可加和的数值系列。',
+    tips: ['成分不超过 4–5 个，把最大、最稳定的放底部', '柱段之间留 1–2px 白色间隔', '若重点是占比可改用 100% 堆叠', '只给关键段标数值'],
+    pitfall: '堆叠顺序在各柱之间要保持一致，否则无法比较。',
+    code: "bottom = np.zeros(len(categories))\nfor i, (part, vals) in enumerate(parts.items()):\n    ax.bar(categories, vals, 0.62, bottom=bottom,\n           color=PALETTE[i], edgecolor='white', linewidth=1, label=part)\n    bottom += vals\nax.legend(frameon=False, ncol=len(parts))"
+  },
+  {
+    id: 'hbar', name: '水平条形图', en: 'Horizontal bar chart', cat: '比较与分布', role: 'categorical',
+    tags: ['排序', '比较'],
+    use: '类别较多或名称较长时（如基因名、药物名）按数值排序展示，便于阅读。',
+    data: '分类变量 + 数值，按数值降序排列。',
+    tips: ['按数值排序，拒绝字母序', '端点直接标数值', '只给重点类别上强调色，其余用灰色', '条形比柱形更适合长标签'],
+    pitfall: '类别超过 15 个时应合并为「其他」或改用表格。',
+    code: "df = df.sort_values('value')\ncolors = [PALETTE[0] if i >= 2 else '0.82' for i in range(len(df))]\nax.barh(df.label, df.value, color=colors, height=.65)\nax.bar_label(ax.containers[0], padding=3, fontsize=8)\nax.spines[['top', 'right', 'bottom']].set_visible(False)"
+  },
+  {
+    id: 'box', name: '箱线图', en: 'Box plot', cat: '比较与分布', role: 'categorical',
+    tags: ['分布', '统计'],
+    use: '比较多个分组的中位数、四分位距与离群点，适合非正态数据的组间比较。',
+    data: '分组标签 + 连续数值，每组样本量建议 ≥ 8。',
+    tips: ['中位线加粗，箱体 0.6–0.8 透明度', '叠加抖动散点展示真实样本量', '须线画到 1.5×IQR，离群点稍大一点', '组间显著性用括号标注 p 值'],
+    pitfall: '箱线图掩盖双峰分布，样本量小时优先用散点+均值。',
+    code: "bp = ax.boxplot([g.values for g in groups], patch_artist=True, widths=.55,\n                medianprops=dict(color='white', lw=1.4),\n                flierprops=dict(marker='o', ms=3, alpha=.6))\nfor patch, c in zip(bp['boxes'], PALETTE):\n    patch.set_facecolor(c); patch.set_edgecolor(c)\nax.set_xticklabels(group_names)"
+  },
+  {
+    id: 'violin', name: '小提琴图', en: 'Violin plot', cat: '比较与分布', role: 'categorical',
+    tags: ['分布', '概率密度'],
+    use: '同时展示各组的概率密度形状与分位数，适合比较分布形状不同的多组数据。',
+    data: '分组标签 + 连续数值，每组 ≥ 15 个样本较合适。',
+    tips: ['两侧对称密度，叠加内部迷你箱线图', '带宽保持组间一致', '样本量较少时叠加散点', '去尾避免细长尖线'],
+    pitfall: '核密度会受带宽影响，不可用于精确读数；不要用于样本量很小的分组。',
+    code: "vp = ax.violinplot([g.values for g in groups], showextrema=False, widths=.8)\nfor body, c in zip(vp['bodies'], PALETTE):\n    body.set_facecolor(c); body.set_alpha(.75); body.set_edgecolor(c)\nax.boxplot([g.values for g in groups], widths=.14, showfliers=False,\n           medianprops=dict(color='white'))"
+  },
+  {
+    id: 'ridge', name: '山脊图', en: 'Ridgeline plot', cat: '比较与分布', role: 'categorical',
+    tags: ['分布', '堆叠'],
+    use: '沿纵轴排列多组密度曲线（如不同年份、不同细胞类型），美观地比较分布漂移。',
+    data: '分组变量（有序）+ 连续数值。',
+    tips: ['行距大于曲线高度，让相邻山脊轻微重叠', '按分组中位数排序展开变化趋势', '只保留左侧分组标签，去掉多余网格', '每行使用同色系或一个渐变色阶'],
+    pitfall: '分组超过 10 行会失去可比性；纵轴不是连续变量，不要误读。',
+    code: "gs = sns.FacetGrid(df, row='group', aspect=7, height=.55, hue='group', palette=PALETTE)\ngs.map(sns.kdeplot, 'value', fill=True, alpha=.8, lw=1, clip_on=False)\ngs.set(yticks=[], ylabel=''); gs.set_xlabels('Value')\ngs.despine(left=True, bottom=False)"
+  },
+  {
+    id: 'density', name: '核密度图', en: 'Density plot', cat: '比较与分布', role: 'categorical',
+    tags: ['分布', '概率密度'],
+    use: '用连续曲线展示数值分布，比直方图更平滑，方便多组分布叠加比较。',
+    data: '一个连续变量 + 分组标签。',
+    tips: ['曲线 1.5–1.8px、填充透明度 0.18–0.25', '带宽统一，避免不同组各自最优带宽', '纵轴明确标注为「密度」而非频数', '叠加均值/中位数竖线'],
+    pitfall: '核密度会延伸到负值区域，必要时设置 clip 边界。',
+    code: "for i, (name, g) in enumerate(groups.items()):\n    sns.kdeplot(g, ax=ax, color=PALETTE[i], lw=1.8, fill=True, alpha=.2, label=name)\nax.set_xlabel('Value'); ax.set_ylabel('Density'); ax.legend(frameon=False)"
+  },
+  {
+    id: 'histogram', name: '直方图', en: 'Histogram', cat: '比较与分布', role: 'categorical',
+    tags: ['分布', '频数'],
+    use: '展示单个连续变量的频数分布，判断偏态、峰态与异常值。',
+    data: '单个连续数值。',
+    tips: ['分箱数约 sqrt(n)，或使用 Freedman–Diaconis 规则', '柱子之间保留细白缝', '可叠加核密度曲线辅助判断形状', '在图上标注中位数与样本量 n'],
+    pitfall: '分箱过粗或过细都会误导分布形状，最好同时给出原始数据点。',
+    code: "ax.hist(values, bins=14, color=PALETTE[0], edgecolor='white', linewidth=1.2, alpha=.85)\nsns.kdeplot(values, ax=ax, color='0.2', lw=1.4)\nax.set_xlabel('Value'); ax.set_ylabel('Count')"
+  },
+  {
+    id: 'heatmap', name: '聚类热图', en: 'Heatmap', cat: '组学与高维', role: 'sequential',
+    tags: ['矩阵', '表达量'],
+    use: '用颜色矩阵展示样本 × 基因 / 时间 × 条件的数值，常带层次聚类树。',
+    data: '二维数值矩阵，行列为样本或特征。',
+    tips: ['表达量先做 Z-score 标准化，再选发散色图', '相位/计数用顺序色图，不截断离群值', '色标（colorbar）标明范围与含义', '行列聚类树与分组色条放在边缘'],
+    pitfall: '避免使用 jet 彩虹色图；不要用红绿作为唯一的正负区分。',
+    code: "sns.heatmap(z, cmap='RdBu_r', center=0, vmin=-2, vmax=2,\n            xticklabels=cols, yticklabels=rows, linewidths=.5)\nax.set_xlabel('Conditions'); ax.set_ylabel('Genes')"
+  },
+  {
+    id: 'volcano', name: '火山图', en: 'Volcano plot', cat: '组学与高维', role: 'diverging',
+    tags: ['差异表达', '组学'],
+    use: '同时展示差异倍数与统计显著性，快速定位显著上调/下调的基因或蛋白。',
+    data: '每个特征一个点：x = log2FC，y = -log10(P)。',
+    tips: ['阈值线（|log2FC| ≥ 1 且 P < 0.05）用虚线标出', '上调/下调各用一种高饱和色，不显著用浅灰', '仅标注 Top 5–10 的关键基因', '阈值两侧使用对称或一致的坐标尺度'],
+    pitfall: '不要把 P 值和校正后 FDR 混用；点数很多时降低透明度。',
+    code: "sig = df.padj < 0.05\nax.scatter(df.log2FC[~sig], df.negLogP[~sig], s=6, c='0.82')\nax.scatter(df.log2FC[sig & (df.log2FC > 1)], df.negLogP[sig & (df.log2FC > 1)],\n           s=8, c=PALETTE[0], label='Up')\nax.scatter(df.log2FC[sig & (df.log2FC < -1)], df.negLogP[sig & (df.log2FC < -1)],\n           s=8, c=PALETTE[1], label='Down')\nax.axvline(1, ls='--', c='0.5', lw=.8); ax.axhline(-np.log10(0.05), ls='--', c='0.5', lw=.8)"
+  },
+  {
+    id: 'pca', name: 'PCA / UMAP 散点图', en: 'PCA / UMAP embedding', cat: '组学与高维', role: 'categorical',
+    tags: ['降维', '聚类'],
+    use: '在二维平面上展示样本或细胞的分群结构，观察组间分离与批次效应。',
+    data: '降维坐标 (PC1, PC2) 或 (UMAP1, UMAP2) + 分组/簇标签。',
+    tips: ['每个类别一种颜色，同一类别跨图同色', '标注解释方差百分比（如 PC1 42%）', '用 95% 置信椭圆或边界强调分群', '点数很多时点半径 2–3px、透明度 0.6'],
+    pitfall: 'UMAP 的簇间距离不代表真实距离，坐标轴无单位时不画数值刻度。',
+    code: "for i, (name, g) in enumerate(clusters.items()):\n    ax.scatter(g.x, g.y, s=9, color=PALETTE[i], alpha=.8, label=name)\n    c = g[['x', 'y']].mean().values\n    conf = Ellipse(c, 2 * g.x.std(), 2 * g.y.std(), angle=0,\n                   fill=False, ls='--', ec=PALETTE[i])\n    ax.add_patch(conf)\nax.set_xlabel('UMAP 1'); ax.set_ylabel('UMAP 2'); ax.legend(frameon=False)"
+  },
+  {
+    id: 'donut', name: '环形图', en: 'Donut chart', cat: '组成与流向', role: 'categorical',
+    tags: ['占比', '组成'],
+    use: '展示 3–6 个类别在整体中的占比，环形中间可放总数或总量。',
+    data: '一组互斥的类别及数值/百分比。',
+    tips: ['类别 ≤ 5 个，按占比从大到小排列', '扇区间留 2–3px 白色间隔', '中心放置总计数字，图例放右侧', '占比很小时合并为「其他」'],
+    pitfall: '人眼难以精确比较扇区角度，需要精确比较时请改用条形图。',
+    code: "ax.pie(values, labels=None, colors=PALETTE[:len(values)],\n       wedgeprops=dict(width=.42, edgecolor='white', linewidth=2),\n       startangle=90, counterclock=False)\nax.text(0, 0, 'Total\\n100%', ha='center', va='center', fontsize=9)\nax.legend(labels, frameon=False, loc='center left', bbox_to_anchor=(1, .5))"
+  },
+  {
+    id: 'sankey', name: '桑基图', en: 'Sankey diagram', cat: '组成与流向', role: 'categorical',
+    tags: ['流向', '转化'],
+    use: '展示能量、人流、资金或数据在不同阶段之间的流转与分配比例。',
+    data: '左右两列节点 + 节点间的流量数值。',
+    tips: ['节点按流量排序，带状流宽度与数值成正比', '同一源的流共用一个颜色、透明度 0.35 左右', '只保留一条流线方向（左→右）', '节点标签直接写在节点旁'],
+    pitfall: '层级超过 3–4 层时难以阅读；流量不守恒的数据不适合画桑基图。',
+    code: "import plotly.graph_objects as go\nfig = go.Figure(go.Sankey(\n    node=dict(label=nodes, color=PALETTE, pad=16, thickness=14),\n    link=dict(source=src, target=tgt, value=vals,\n              color=[PALETTE[i] for i in src])))\nfig.show()"
+  },
+  {
+    id: 'waterfall', name: '瀑布图', en: 'Waterfall chart', cat: '组成与流向', role: 'categorical',
+    tags: ['贡献分解', '增减'],
+    use: '展示一个总量如何被一系列正负变化分解，例如基因功能富集、营收驱动或排放构成。',
+    data: '初始值 + 若干增量（正/负）+ 最终合计。',
+    tips: ['增量与减量用两种对比色，合计用第三种中性色', '柱间用虚线连接累计水平', '柱顶标注变化值（带 +/− 号）', '按贡献大小排序或按因果顺序排列'],
+    pitfall: '瀑布图的纵轴基线不一定是 0，需要在图上明确标示。',
+    code: "cum = np.concatenate([[0], np.cumsum(deltas)[:-1]])\nfor i, (d, base) in enumerate(zip(deltas, cum)):\n    ax.bar(i, d, bottom=base, color=PALETTE[0] if d > 0 else PALETTE[1], width=.62)\nax.bar(len(deltas), cum[-1] + deltas[-1], color=PALETTE[2], width=.62)\nax.axhline(0, color='0.4', lw=.8)"
+  },
+  {
+    id: 'radar', name: '雷达图', en: 'Radar / Spider chart', cat: '组成与流向', role: 'categorical',
+    tags: ['多维', '评分'],
+    use: '比较 2–3 个对象在 5–7 个维度上的综合表现，如方法评估、性能画像。',
+    data: '若干对象 × 5–7 个归一化到同一尺度（0–100）的指标。',
+    tips: ['维度归一化到同一尺度后再比较', '最多 3 个对象，填充透明度 0.2', '轴从大到小或按逻辑顺序排列', '同心多边形网格用浅灰色'],
+    pitfall: '面积会随维度顺序变化而改变观感；维度太多可读性骤降。',
+    code: "ax = plt.subplot(111, polar=True)\nfor i, (name, vals) in enumerate(models.items()):\n    v = np.vstack([vals, vals[:1]]); ang = np.linspace(0, 2*np.pi, len(vals) + 1)\n    ax.plot(ang, v, color=PALETTE[i], lw=1.6, label=name)\n    ax.fill(ang, v, color=PALETTE[i], alpha=.2)\nax.set_xticks(ang[:-1], metrics); ax.set_yticklabels([])"
+  },
+  {
+    id: 'parallel', name: '平行坐标图', en: 'Parallel coordinates', cat: '组学与高维', role: 'categorical',
+    tags: ['高维', '多特征'],
+    use: '把多个特征并排成竖轴，用一条折线代表一个样本或分组，适合观察高维模式与分组差异。',
+    data: '样本 × 多个连续特征（建议先归一化到 0–1 或做标准化）。',
+    tips: ['一条折线代表一个样本或一个分组均值', '特征轴按语义顺序排列（时间、剂量、大小）', '样本多时降低透明度，重点样本加粗高亮', '各特征量纲不同时先做归一化'],
+    pitfall: '特征轴的排列顺序会改变视觉模式；轴数超过 7–8 条时可读性明显下降。',
+    code: "from pandas.plotting import parallel_coordinates\ndf_norm = (df - df.min()) / (df.max() - df.min())\ndf_norm['group'] = df['group']\nparallel_coordinates(df_norm, 'group', color=PALETTE[:3], alpha=.6)\nplt.xticks(rotation=20)"
+  },
+  {
+    id: 'correlogram', name: '相关性矩阵', en: 'Correlogram', cat: '组学与高维', role: 'diverging',
+    tags: ['相关', '矩阵'],
+    use: '展示多个变量两两之间的相关系数矩阵，识别共线与模块。',
+    data: '方阵，数值范围为 −1 到 1。',
+    tips: ['发散色图以 0 为白色中点，正负对称', '圆点大小或颜色深浅同时编码 |r|', '只保留下三角可减少重复信息', '非显著相关用叉号或空白表示'],
+    pitfall: '相关矩阵不能替代因果关系；变量多于 10 个时建议聚类排序。',
+    code: "corr = df.corr(method='pearson')\nmask = np.triu(np.ones_like(corr, dtype=bool), k=1)\nsns.heatmap(corr, mask=mask, cmap='RdBu_r', vmin=-1, vmax=1, center=0,\n            annot=True, fmt='.2f', square=True, linewidths=.5)"
+  },
+  {
+    id: 'forest', name: '森林图', en: 'Forest plot', cat: '统计推断', role: 'categorical',
+    tags: ['效应量', 'Meta 分析'],
+    use: '展示多项研究或亚组的效应量与置信区间，下方给出合并效应量。',
+    data: '每行一项研究：效应量（HR / OR / RR / MD）+ 95% 置信区间。',
+    tips: ['无效线（HR=1 或 MD=0）用虚线标出', '效应量用方块、置信区间用横线', '方块大小反映权重，合并效应用菱形', '横轴在比例尺度上使用对数坐标'],
+    pitfall: '不要把森林图和漏斗图混淆；效应量方向（预防 vs 风险）要统一。',
+    code: "for i, (study, eff, lo, hi) in enumerate(studies):\n    ax.plot([lo, hi], [i, i], color=PALETTE[0], lw=1.4)\n    ax.scatter([eff], [i], s=40, color=PALETTE[0], marker='s')\nax.axvline(1, ls='--', color='0.4', lw=.9)\nax.set_xscale('log'); ax.set_yticks(range(len(studies)), [s[0] for s in studies])\nax.set_xlabel('Hazard ratio (95% CI)')"
+  },
+  {
+    id: 'survival', name: 'Kaplan–Meier 生存曲线', en: 'Kaplan–Meier curve', cat: '统计推断', role: 'categorical',
+    tags: ['生存分析', '阶梯图'],
+    use: '展示不同分组随时间推移的无事件生存概率，是临床与预后研究的核心图。',
+    data: '每个样本的随访时间 + 事件状态（0/1）+ 分组。',
+    tips: ['阶梯线（step），不要平滑', '删失点用短竖线标记', '图下方放风险人数表（Number at risk）', '标注 log-rank P 值与 HR（95% CI）'],
+    pitfall: '不要画超过最长随访时间的尾巴；曲线不交叉前不宜断言优劣。',
+    code: "from lifelines import KaplanMeierFitter\nax = plt.subplots(figsize=(4, 3.2))[1]\nfor i, g in enumerate(groups):\n    km = KaplanMeierFitter().fit(g.time, g.event, label=g.name)\n    km.plot_survival_function(ax=ax, ci_show=False, color=PALETTE[i])\nax.set_ylim(0, 1.02); ax.set_ylabel('Overall survival'); ax.set_xlabel('Months')\nax.legend(frameon=False); ax.spines[['top', 'right']].set_visible(False)"
+  },
+  {
+    id: 'network', name: '网络图', en: 'Network diagram', cat: '网络与结构', role: 'categorical',
+    tags: ['网络', '关系'],
+    use: '展示节点之间的连接结构，如基因互作、共现网络、通路与社交关系。',
+    data: '节点表 + 边表（可带权重/方向）。',
+    tips: ['按模块/社区着色，同模块同色', '节点大小映射度中心性，边宽映射权重', '只标注重要节点的标签避免遮挡', '使用力导向布局（如 Fruchterman–Reingold）'],
+    pitfall: '节点位置本身没有定量含义，不要把布局坐标解释为数值。',
+    code: "import networkx as nx\nG = nx.from_pandas_edgelist(edges, source='s', target='t')\npos = nx.spring_layout(G, seed=42, k=0.6)\nfor i, comm in enumerate(communities):\n    nx.draw_networkx_nodes(G, pos, nodelist=comm, node_color=PALETTE[i], node_size=180, alpha=.9)\nnx.draw_networkx_edges(G, pos, alpha=.25)\nnx.draw_networkx_labels(G, pos, font_size=7)"
+  }
+];
+
+</script>
+<script>
+/* 科研绘图图谱 · 配色色卡库 —— 图表渲染层
+ * 全部图表为纯 SVG 程序化绘制，无第三方依赖，离线可用。
+ */
+
+const FV = { w: 320, h: 220 };
+
+/* ───────────── 颜色工具 ───────────── */
+function hex2rgb(h) {
+  h = String(h).replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function rgb2hex(r, g, b) {
+  return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function mixColor(a, b, t) {
+  const A = hex2rgb(a), B = hex2rgb(b);
+  return rgb2hex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+}
+function gradientSampler(list) {
+  return function (t) {
+    t = Math.max(0, Math.min(1, t));
+    if (list.length === 1) return list[0];
+    const pos = t * (list.length - 1);
+    const i = Math.min(list.length - 2, Math.floor(pos));
+    return mixColor(list[i], list[i + 1], pos - i);
+  };
+}
+function resampleList(list, n) {
+  const f = gradientSampler(list);
+  return Array.from({ length: n }, (_, i) => f(n === 1 ? 0.5 : i / (n - 1)));
+}
+function luminance(hex) {
+  const [r, g, b] = hex2rgb(hex).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function rgbToLab(hex) {
+  const [r, g, b] = hex2rgb(hex).map(v => {
+    v /= 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  const x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+  const y = r * 0.2126 + g * 0.7152 + b * 0.0722;
+  const z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+  const f = v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116;
+  const fx = f(x), fy = f(y), fz = f(z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+function deltaE(a, b) {
+  const A = rgbToLab(a), B = rgbToLab(b);
+  return Math.sqrt((A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2 + (A[2] - B[2]) ** 2);
+}
+function minPairwiseDelta(palette) {
+  if (palette.type !== 'categorical' || palette.colors.length < 2) return null;
+  let m = Infinity;
+  for (let i = 0; i < palette.colors.length; i++) {
+    for (let j = i + 1; j < palette.colors.length; j++) {
+      m = Math.min(m, deltaE(palette.colors[i], palette.colors[j]));
+    }
+  }
+  return m;
+}
+
+/* ───────────── 由色卡派生绘图上下文 ───────────── */
+function buildCtx(palette) {
+  const cat = palette.colors;
+  let seqList, divList;
+  if (palette.type === 'sequential') {
+    seqList = resampleList(cat, 9);
+    divList = resampleList([cat[0], mixColor(cat[0], '#ffffff', 0.86), '#ffffff', mixColor(cat[cat.length - 1], '#ffffff', 0.86), cat[cat.length - 1]], 11);
+  } else if (palette.type === 'diverging') {
+    divList = resampleList(cat, 11);
+    seqList = resampleList([mixColor(cat[0], '#ffffff', 0.9), mixColor(cat[2] || cat[0], '#ffffff', 0.6), cat[Math.floor(cat.length / 2)], cat[Math.floor(cat.length * 0.8)], cat[cat.length - 1]], 9);
+  } else {
+    seqList = resampleList(cat, 9);
+    const c2 = cat[1] || cat[0];
+    divList = resampleList([cat[0], mixColor(cat[0], '#ffffff', 0.8), '#ffffff', mixColor(c2, '#ffffff', 0.8), c2], 11);
+  }
+  return { c: cat, seq: gradientSampler(seqList), div: gradientSampler(divList), seqList, divList };
+}
+
+/* ───────────── SVG 小工具 ───────────── */
+function P(n) { return (Math.round(n * 100) / 100).toString(); }
+function T(x, y, str, o) {
+  o = o || {};
+  return `<text x="${P(x)}" y="${P(y)}" font-size="${o.size || 9}" text-anchor="${o.anchor || 'start'}" fill="currentColor" opacity="${o.opacity == null ? 0.62 : o.opacity}" font-weight="${o.weight || 400}" ${o.rotate ? `transform="rotate(${o.rotate} ${P(x)} ${P(y)})"` : ''}>${str}</text>`;
+}
+function linePath(pts) {
+  return pts.map((p, i) => (i ? 'L' : 'M') + P(p[0]) + ' ' + P(p[1])).join(' ');
+}
+function smoothPath(pts) {
+  if (pts.length < 3) return linePath(pts);
+  let d = `M${P(pts[0][0])} ${P(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${P(c1[0])} ${P(c1[1])} ${P(c2[0])} ${P(c2[1])} ${P(p2[0])} ${P(p2[1])}`;
+  }
+  return d;
+}
+function lcg(seed) {
+  let s = seed >>> 0;
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+}
+function gaussian(rnd) {
+  const u = Math.max(rnd(), 1e-9), v = Math.max(rnd(), 1e-9);
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+function kde(values, grid, bw) {
+  return grid.map(x => values.reduce((s, v) => s + Math.exp(-0.5 * ((x - v) / bw) ** 2), 0) / (values.length * bw * Math.sqrt(2 * Math.PI)));
+}
+function quantile(sorted, q) {
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos), hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+function legendRow(items, y, x0, gap, o) {
+  o = o || {};
+  let s = '';
+  items.forEach((it, i) => {
+    const x = (x0 || 44) + i * (gap || 62);
+    s += `<rect x="${x}" y="${y - 7}" width="${o.w || 8}" height="${o.w || 8}" rx="2" fill="${it.color}"/>`;
+    s += T(x + (o.w || 8) + 5, y, it.label, { size: 8, opacity: 0.72 });
+  });
+  return s;
+}
+
+/* ───────────── 各图表渲染器 ───────────── */
+const RENDERERS = {};
+
+/* 1. 多序列折线图 */
+RENDERERS.line = ({ c, seq }) => {
+  const X = i => 42 + i * 42, Y = v => 182 - v * 1.4;
+  const series = [
+    { n: 'Group A', d: [20, 35, 30, 52, 48, 70, 86], e: [6, 7, 8, 6, 9, 8, 6] },
+    { n: 'Group B', d: [12, 22, 38, 34, 55, 50, 64], e: [4, 5, 6, 5, 6, 7, 6] },
+    { n: 'Group C', d: [8, 14, 18, 26, 30, 42, 48], e: [3, 4, 4, 5, 5, 6, 5] }
+  ];
+  let s = '';
+  [0, 25, 50, 75, 100].forEach(v => {
+    s += `<line x1="40" x2="302" y1="${Y(v)}" y2="${Y(v)}" class="grid"/>` + T(35, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="40" y1="182" x2="302" y2="182" class="axis"/>`;
+  ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'].forEach((d, i) => s += T(X(i), 197, d, { anchor: 'middle', size: 8, opacity: 0.5 }));
+  series.forEach((sr, i) => {
+    const top = sr.d.map((v, k) => [X(k), Y(v + sr.e[k])]);
+    const bot = sr.d.map((v, k) => [X(k), Y(v - sr.e[k])]).reverse();
+    s += `<path d="${smoothPath(top)} L${bot.map(p => P(p[0]) + ' ' + P(p[1])).join(' L')} Z" fill="${c[i]}" opacity=".13"/>`;
+    s += `<path d="${smoothPath(sr.d.map((v, k) => [X(k), Y(v)]))}" fill="none" stroke="${c[i]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    sr.d.forEach((v, k) => s += `<circle cx="${X(k)}" cy="${P(Y(v))}" r="2.8" fill="${c[i]}" stroke="var(--panel)" stroke-width="1.1"/>`);
+  });
+  s += legendRow(series.map((sr, i) => ({ color: c[i], label: sr.n })), 22, 42, 76);
+  return s;
+};
+
+/* 2. 面积图 */
+RENDERERS.area = ({ c }) => {
+  const X = i => 42 + i * 42, Y = v => 182 - v * 1.45;
+  const s1 = [18, 26, 32, 45, 40, 58, 66], s2 = [10, 14, 22, 26, 32, 38, 44];
+  let s = '';
+  [0, 25, 50, 75, 100].forEach(v => {
+    s += `<line x1="40" x2="302" y1="${Y(v)}" y2="${Y(v)}" class="grid"/>` + T(35, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="40" y1="182" x2="302" y2="182" class="axis"/>`;
+  ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'].forEach((d, i) => s += T(X(i), 197, d, { anchor: 'middle', size: 8, opacity: 0.5 }));
+  [s1, s2].forEach((arr, i) => {
+    const pts = arr.map((v, k) => [X(k), Y(v)]);
+    s += `<path d="${smoothPath(pts)} L${X(6)} 182 L42 182 Z" fill="${c[i]}" opacity=".38"/>`;
+    s += `<path d="${smoothPath(pts)}" fill="none" stroke="${c[i]}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  });
+  s += legendRow([{ color: c[0], label: 'Group A' }, { color: c[1], label: 'Group B' }], 22, 42, 76);
+  return s;
+};
+
+/* 3. 散点图 */
+RENDERERS.scatter = ({ c }) => {
+  const rnd = lcg(11);
+  const X = x => 44 + x * 254, Y = y => 182 - y * 152;
+  let s = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>`;
+    s += `<line x1="${P(X(v))}" x2="${P(X(v))}" y1="30" y2="182" class="grid"/>`;
+  });
+  s += `<line x1="42" y1="182" x2="302" y2="182" class="axis"/>`;
+  s += `<line x1="42" y1="30" x2="42" y2="182" class="axis"/>`;
+  const g1 = [], g2 = [];
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * 0.86 + 0.04;
+    g1.push([x, Math.max(0.06, Math.min(0.95, 0.12 + 0.62 * x + (rnd() - 0.5) * 0.24))]);
+  }
+  for (let i = 0; i < 22; i++) {
+    const x = rnd() * 0.86 + 0.04;
+    g2.push([x, Math.max(0.06, Math.min(0.95, 0.82 - 0.38 * x + (rnd() - 0.5) * 0.22))]);
+  }
+  s += `<line x1="${P(X(0.05))}" y1="${P(Y(0.78))}" x2="${P(X(0.95))}" y2="${P(Y(0.17))}" stroke="currentColor" opacity=".4" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  g1.forEach(p => s += `<circle cx="${P(X(p[0]))}" cy="${P(Y(p[1]))}" r="3.1" fill="${c[0]}" opacity=".82" stroke="var(--panel)" stroke-width=".7"/>`);
+  g2.forEach(p => s += `<circle cx="${P(X(p[0]))}" cy="${P(Y(p[1]))}" r="3.1" fill="${c[1]}" opacity=".82" stroke="var(--panel)" stroke-width="0.7"/>`);
+  s += T(172, 199, 'Variable X', { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  s += T(14, 108, 'Variable Y', { size: 8.5, opacity: 0.55, rotate: -90 });
+  s += legendRow([{ color: c[0], label: 'Group A' }, { color: c[1], label: 'Group B' }], 20, 60, 76);
+  return s;
+};
+
+/* 4. 气泡图 */
+RENDERERS.bubble = ({ c }) => {
+  const X = x => 48 + x * 244, Y = y => 180 - y * 146;
+  let s = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += `<line x1="44" x2="300" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>`;
+  });
+  s += `<line x1="42" y1="180" x2="302" y2="180" class="axis"/>`;
+  const A = [[0.08, 0.30, 16], [0.24, 0.52, 30], [0.40, 0.42, 12], [0.56, 0.68, 36], [0.72, 0.60, 20], [0.88, 0.84, 26]];
+  const B = [[0.10, 0.66, 12], [0.28, 0.82, 20], [0.46, 0.26, 26], [0.64, 0.36, 14], [0.80, 0.22, 30], [0.92, 0.48, 12]];
+  const rad = v => Math.sqrt(v) * 2.0;
+  A.forEach(p => s += `<circle cx="${P(X(p[0]))}" cy="${P(Y(p[1]))}" r="${P(rad(p[2]))}" fill="${c[0]}" opacity=".62" stroke="${c[0]}" stroke-width="1"/>`);
+  B.forEach(p => s += `<circle cx="${P(X(p[0]))}" cy="${P(Y(p[1]))}" r="${P(rad(p[2]))}" fill="${c[1]}" opacity=".55" stroke="${c[1]}" stroke-width="1"/>`);
+  s += T(172, 199, 'GDP per capita', { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  s += T(14, 106, 'Life expectancy', { size: 8.5, opacity: 0.55, rotate: -90 });
+  s += legendRow([{ color: c[0], label: '2000' }, { color: c[1], label: '2020' }], 20, 60, 72);
+  return s;
+};
+
+/* 5. 平行坐标图 */
+RENDERERS.parallel = ({ c }) => {
+  const xs = [56, 118, 178, 238, 290];
+  const Y = v => 180 - v * 140;
+  const data = [
+    [0.86, 0.72, 0.9, 0.62, 0.78],
+    [0.62, 0.86, 0.58, 0.74, 0.52],
+    [0.4, 0.52, 0.66, 0.4, 0.64],
+    [0.74, 0.38, 0.44, 0.86, 0.32]
+  ];
+  let s = '';
+  xs.forEach((x, i) => {
+    s += `<line x1="${x}" y1="30" x2="${x}" y2="180" class="axis"/>`;
+    [0, 0.5, 1].forEach(v => s += T(x, Y(v) + 3, v === 0 ? '0' : v === 1 ? '1' : '.5', { anchor: 'middle', size: 7.5, opacity: 0.38 }));
+    s += T(x, 198, 'Feature ' + (i + 1), { anchor: 'middle', size: 8, opacity: 0.55 });
+  });
+  data.forEach((row, i) => {
+    const pts = row.map((v, k) => [xs[k], Y(v)]);
+    s += `<path d="${linePath(pts)}" fill="none" stroke="${c[i]}" stroke-width="1.7" opacity=".82" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach(p => s += `<circle cx="${p[0]}" cy="${P(p[1])}" r="2.4" fill="${c[i]}" stroke="var(--panel)" stroke-width=".8"/>`);
+  });
+  return s;
+};
+
+/* 6. 分组柱状图 */
+RENDERERS.bar = ({ c }) => {
+  const Y = v => 180 - v * 1.75;
+  const series = [[46, 38, 34, 50], [58, 52, 40, 42], [30, 44, 60, 48]];
+  const cats = ['A', 'B', 'C', 'D'];
+  const bw = 13, gap = 3;
+  let s = '';
+  [0, 20, 40, 60, 80].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(36, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="180" x2="302" y2="180" class="axis"/>`;
+  cats.forEach((cat, gi) => {
+    const slot = 65, start = 42 + gi * slot + (slot - (3 * bw + 2 * gap)) / 2;
+    series.forEach((sr, si) => {
+      const x = start + si * (bw + gap), h = sr[gi] * 1.75;
+      s += `<rect x="${P(x)}" y="${P(180 - h)}" width="${bw}" height="${P(h)}" rx="2" fill="${c[si]}"/>`;
+    });
+    s += T(42 + gi * slot + slot / 2, 197, cat, { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  });
+  s += legendRow([{ color: c[0], label: 'Series 1' }, { color: c[1], label: 'Series 2' }, { color: c[2], label: 'Series 3' }], 20, 46, 76);
+  return s;
+};
+
+/* 7. 堆叠柱状图 */
+RENDERERS.stacked = ({ c }) => {
+  const Y = v => 180 - v * 2.5;
+  const parts = [[18, 22, 26, 20, 24], [14, 16, 12, 18, 15], [10, 8, 14, 12, 16]];
+  const cats = ['T1', 'T2', 'T3', 'T4', 'T5'];
+  let s = '';
+  [0, 20, 40, 60].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(36, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="180" x2="302" y2="180" class="axis"/>`;
+  const slot = 52, bw = 32;
+  cats.forEach((cat, gi) => {
+    let base = 0;
+    const x = 42 + gi * slot + (slot - bw) / 2;
+    parts.forEach((p, pi) => {
+      const h = p[gi] * 2.5;
+      s += `<rect x="${P(x)}" y="${P(Y(base + p[gi]))}" width="${bw}" height="${P(h - 0.8)}" fill="${c[pi]}"/>`;
+      base += p[gi];
+    });
+    s += T(42 + gi * slot + slot / 2, 197, cat, { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  });
+  s += legendRow([{ color: c[0], label: 'Component A' }, { color: c[1], label: 'Component B' }, { color: c[2], label: 'Component C' }], 20, 46, 82);
+  return s;
+};
+
+/* 8. 水平条形图 */
+RENDERERS.hbar = ({ c }) => {
+  const items = [['Pathway A', 86], ['Pathway B', 72], ['Pathway C', 64], ['Pathway D', 41], ['Pathway E', 28]];
+  const X = v => 94 + v * 1.96;
+  let s = '';
+  items.forEach((it, i) => {
+    const y = 34 + i * 30;
+    const col = i < 2 ? c[0] : 'currentColor';
+    s += T(86, y + 13, it[0], { anchor: 'end', size: 8.5, opacity: 0.62 });
+    s += `<rect x="94" y="${y}" width="${P(X(it[1]) - 94)}" height="18" rx="4" fill="${col}" opacity="${i < 2 ? 1 : 0.16}"/>`;
+    s += T(X(it[1]) + 6, y + 13, it[1], { size: 8.5, opacity: 0.6, weight: 600 });
+  });
+  s += `<line x1="94" y1="26" x2="94" y2="184" class="axis"/>`;
+  [0, 50, 100].forEach(v => {
+    s += T(X(v), 200, v, { anchor: 'middle', size: 8, opacity: 0.45 });
+    s += `<line x1="${X(v)}" x2="${X(v)}" y1="26" y2="184" class="grid"/>`;
+  });
+  return s;
+};
+
+/* 9. 箱线图 */
+RENDERERS.box = ({ c }) => {
+  const groups = [
+    [12, 15, 14, 18, 20, 22, 19, 16, 25, 21, 17, 23],
+    [20, 24, 27, 22, 30, 26, 33, 28, 25, 35, 29, 23],
+    [30, 36, 33, 41, 38, 44, 48, 35, 40, 37, 46, 42],
+    [16, 28, 22, 35, 25, 31, 19, 27, 33, 24, 30, 26]
+  ];
+  const Y = v => 182 - (v - 8) * 3.3;
+  let s = '';
+  [10, 20, 30, 40, 50].forEach(v => {
+    s += `<line x1="40" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(35, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="40" y1="182" x2="302" y2="182" class="axis"/>`;
+  groups.forEach((g, i) => {
+    const sorted = [...g].sort((a, b) => a - b);
+    const q1 = quantile(sorted, 0.25), med = quantile(sorted, 0.5), q3 = quantile(sorted, 0.75);
+    const iqr = q3 - q1, lo = Math.max(sorted[0], q1 - 1.5 * iqr), hi = Math.min(sorted[sorted.length - 1], q3 + 1.5 * iqr);
+    const cx = 42 + (i + 0.5) * 65, bw = 30;
+    s += `<line x1="${cx}" y1="${P(Y(lo))}" x2="${cx}" y2="${P(Y(q1))}" stroke="${c[i]}" stroke-width="1.6"/>`;
+    s += `<line x1="${cx}" y1="${P(Y(q3))}" x2="${cx}" y2="${P(Y(hi))}" stroke="${c[i]}" stroke-width="1.6"/>`;
+    s += `<line x1="${cx - 8}" y1="${P(Y(lo))}" x2="${cx + 8}" y2="${P(Y(lo))}" stroke="${c[i]}" stroke-width="1.6"/>`;
+    s += `<line x1="${cx - 8}" y1="${P(Y(hi))}" x2="${cx + 8}" y2="${P(Y(hi))}" stroke="${c[i]}" stroke-width="1.6"/>`;
+    s += `<rect x="${cx - bw / 2}" y="${P(Y(q3))}" width="${bw}" height="${P(Y(q1) - Y(q3))}" rx="3" fill="${c[i]}" opacity=".8" stroke="${c[i]}" stroke-width="1.2"/>`;
+    s += `<line x1="${cx - bw / 2}" y1="${P(Y(med))}" x2="${cx + bw / 2}" y2="${P(Y(med))}" stroke="white" stroke-width="2"/>`;
+    s += T(cx, 197, 'Group ' + 'ABCD'[i], { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  });
+  return s;
+};
+
+/* 10. 小提琴图 */
+RENDERERS.violin = ({ c }) => {
+  const rnd = lcg(21);
+  const specs = [[0.36, 0.085], [0.56, 0.12], [0.47, 0.07]];
+  const groups = specs.map(([m, sd]) => Array.from({ length: 56 }, () => Math.max(0.04, Math.min(0.96, m + gaussian(rnd) * sd))));
+  const grid = Array.from({ length: 44 }, (_, i) => i / 43);
+  const dens = groups.map(g => kde(g, grid, 0.085));
+  const maxF = Math.max(...dens.flat());
+  const Y = v => 184 - v * 154;
+  let s = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += `<line x1="44" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(38, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="44" y1="184" x2="302" y2="184" class="axis"/>`;
+  groups.forEach((g, i) => {
+    const cx = 86 + i * 86;
+    const right = grid.map((v, k) => [cx + (dens[i][k] / maxF) * 30, Y(v)]);
+    const left = grid.map((v, k) => [cx - (dens[i][k] / maxF) * 30, Y(v)]).reverse();
+    s += `<path d="${smoothPath(right)} L${cx} ${P(Y(1))} L${P(left[0][0])} ${P(left[0][1])} ${smoothPath(left).replace(/^M/, 'L')} L${cx} ${P(Y(0))} Z" fill="${c[i]}" opacity=".78" stroke="${c[i]}" stroke-width="1.3"/>`;
+    const sorted = [...g].sort((a, b) => a - b);
+    const q1 = quantile(sorted, 0.25), med = quantile(sorted, 0.5), q3 = quantile(sorted, 0.75);
+    s += `<line x1="${cx}" y1="${P(Y(q1))}" x2="${cx}" y2="${P(Y(q3))}" stroke="white" stroke-width="2.6" stroke-linecap="round"/>`;
+    s += `<circle cx="${cx}" cy="${P(Y(med))}" r="2.8" fill="white"/>`;
+    s += T(cx, 198, 'Group ' + 'ABC'[i], { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  });
+  return s;
+};
+
+/* 11. 山脊图 */
+RENDERERS.ridge = ({ c }) => {
+  const rnd = lcg(31);
+  const specs = [[0.30, 0.075], [0.42, 0.07], [0.46, 0.09], [0.57, 0.075], [0.66, 0.065]];
+  const grid = Array.from({ length: 48 }, (_, i) => i / 47);
+  const dens = specs.map(([m, sd]) => kde(Array.from({ length: 40 }, () => m + gaussian(rnd) * sd), grid, 0.075));
+  const maxF = Math.max(...dens.flat());
+  const X = v => 46 + v * 256;
+  let s = '';
+  specs.forEach((sp, i) => {
+    const base = 50 + i * 28;
+    const pts = grid.map((v, k) => [X(v), base - (dens[i][k] / maxF) * 38]);
+    s += `<path d="M${X(0)} ${base} L${pts.map(p => P(p[0]) + ' ' + P(p[1])).join(' L')} L${X(1)} ${base} Z" fill="${c[i]}" stroke="var(--panel)" stroke-width="1.4" stroke-linejoin="round"/>`;
+    s += T(38, base + 3, 'G' + (i + 1), { anchor: 'end', size: 8.5, opacity: 0.6 });
+  });
+  s += `<line x1="44" y1="190" x2="302" y2="190" class="axis"/>`;
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += T(X(v), 203, v, { anchor: 'middle', size: 8, opacity: 0.45 });
+  });
+  return s;
+};
+
+/* 12. 核密度图 */
+RENDERERS.density = ({ c }) => {
+  const rnd = lcg(41);
+  const specs = [[0.32, 0.09], [0.5, 0.11], [0.66, 0.08]];
+  const grid = Array.from({ length: 46 }, (_, i) => i / 45);
+  const dens = specs.map(([m, sd]) => kde(Array.from({ length: 50 }, () => m + gaussian(rnd) * sd), grid, 0.085));
+  const maxF = Math.max(...dens.flat());
+  const Y = v => 182 - v * 150;
+  const X = v => 44 + v * 256;
+  let s = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(37, Y(v) + 3, +v.toFixed(2), { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="182" x2="302" y2="182" class="axis"/>`;
+  dens.forEach((d, i) => {
+    const pts = grid.map((v, k) => [X(v), Y(d[k] / maxF)]);
+    s += `<path d="${smoothPath(pts)} L${X(1)} 182 L${X(0)} 182 Z" fill="${c[i]}" opacity=".2"/>`;
+    s += `<path d="${smoothPath(pts)}" fill="none" stroke="${c[i]}" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => s += T(X(v), 197, +v.toFixed(2), { anchor: 'middle', size: 8, opacity: 0.45 }));
+  s += legendRow([{ color: c[0], label: 'Group A' }, { color: c[1], label: 'Group B' }, { color: c[2], label: 'Group C' }], 20, 44, 74);
+  return s;
+};
+
+/* 13. 直方图 */
+RENDERERS.histogram = ({ c }) => {
+  const rnd = lcg(51);
+  const vals = Array.from({ length: 130 }, () => rnd() < 0.62 ? 0.42 + gaussian(rnd) * 0.1 : 0.68 + gaussian(rnd) * 0.085).map(v => Math.max(0.02, Math.min(0.98, v)));
+  const bins = 14, counts = Array(bins).fill(0);
+  vals.forEach(v => counts[Math.min(bins - 1, Math.floor(v * bins))]++);
+  const maxC = Math.max(...counts);
+  const Y = v => 182 - v * (126 / maxC);
+  const X = v => 44 + v * 256;
+  let s = '';
+  [0, 0.5, 1].forEach(v => {
+    s += `<line x1="${X(v)}" x2="${X(v)}" y1="34" y2="182" class="grid"/>` + T(X(v), 198, v, { anchor: 'middle', size: 8, opacity: 0.45 });
+  });
+  [0, 0.5, 1].forEach(v => {
+    const yy = Y(maxC * v);
+    s += `<line x1="42" x2="302" y1="${P(yy)}" y2="${P(yy)}" class="grid"/>` + T(37, yy + 3, Math.round(maxC * v), { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="182" x2="302" y2="182" class="axis"/>`;
+  const bw = 256 / bins;
+  counts.forEach((cnt, i) => {
+    const h = 182 - Y(cnt);
+    s += `<rect x="${P(X(i / bins) + 1)}" y="${P(Y(cnt))}" width="${P(bw - 2)}" height="${P(h)}" rx="2" fill="${c[0]}" opacity=".82"/>`;
+  });
+  const grid = Array.from({ length: 40 }, (_, i) => 0.02 + i * 0.96 / 39);
+  const d = kde(vals, grid, 0.065);
+  const dm = Math.max(...d);
+  const pts = grid.map((v, k) => [X(v), Y(d[k] / dm * maxC)]);
+  s += `<path d="${smoothPath(pts)}" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.7" stroke-linejoin="round"/>`;
+  return s;
+};
+
+/* 14. 环形图 */
+function arcPath(cx, cy, r0, r1, a0, a1) {
+  const pt = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const [x00, y00] = pt(r1, a0), [x10, y10] = pt(r1, a1), [x11, y11] = pt(r0, a1), [x01, y01] = pt(r0, a0);
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${P(x00)} ${P(y00)} A${r1} ${r1} 0 ${large} 1 ${P(x10)} ${P(y10)} L${P(x11)} ${P(y11)} A${r0} ${r0} 0 ${large} 0 ${P(x01)} ${P(y01)} Z`;
+}
+RENDERERS.donut = ({ c }) => {
+  const values = [35, 25, 18, 12, 10];
+  const names = ['Class A', 'Class B', 'Class C', 'Class D', 'Others'];
+  const total = values.reduce((a, b) => a + b, 0);
+  const cx = 104, cy = 112, r0 = 40, r1 = 68;
+  let a = -Math.PI / 2, s = '';
+  values.forEach((v, i) => {
+    const sweep = v / total * Math.PI * 2;
+    const gap = 0.025;
+    s += `<path d="${arcPath(cx, cy, r0, r1, a + gap, a + sweep - gap)}" fill="${c[i]}"/>`;
+    a += sweep;
+  });
+  s += T(cx, cy - 2, 'Total', { anchor: 'middle', size: 8.5, opacity: 0.5 });
+  s += T(cx, cy + 12, '100%', { anchor: 'middle', size: 14, weight: 700, opacity: 0.9 });
+  names.forEach((n, i) => {
+    const y = 62 + i * 24;
+    s += `<circle cx="192" cy="${y - 3}" r="4.5" fill="${c[i]}"/>`;
+    s += T(202, y, n, { size: 8.5, opacity: 0.7 });
+    s += T(302, y, values[i] + '%', { anchor: 'end', size: 8.5, opacity: 0.55 });
+  });
+  return s;
+};
+
+/* 15. 桑基图 */
+RENDERERS.sankey = ({ c }) => {
+  const flows = [
+    { s: 0, t: 0, v: 8 }, { s: 0, t: 1, v: 4 },
+    { s: 1, t: 0, v: 3 }, { s: 1, t: 1, v: 6 }, { s: 1, t: 2, v: 2 },
+    { s: 2, t: 1, v: 2 }, { s: 2, t: 2, v: 7 }
+  ];
+  const total = flows.reduce((a, f) => a + f.v, 0);
+  const top = 26, bottom = 184, gap = 10;
+  const scale = (bottom - top - gap * 2) / total;
+  const srcTotals = [0, 0, 0], tgtTotals = [0, 0, 0];
+  flows.forEach(f => { srcTotals[f.s] += f.v; tgtTotals[f.t] += f.v; });
+  const srcY = [], tgtY = [];
+  let y = top;
+  srcTotals.forEach(v => { srcY.push(y); y += v * scale + gap; });
+  y = top;
+  tgtTotals.forEach(v => { tgtY.push(y); y += v * scale + gap; });
+  const srcOff = [0, 0, 0], tgtOff = [0, 0, 0];
+  let s = '';
+  const x0 = 42, x1 = 280, mid = (x0 + x1) / 2;
+  flows.forEach(f => {
+    const y0 = srcY[f.s] + srcOff[f.s] * scale, y1 = tgtY[f.t] + tgtOff[f.t] * scale, h = f.v * scale;
+    srcOff[f.s] += f.v; tgtOff[f.t] += f.v;
+    s += `<path d="M${x0} ${P(y0)} C${mid} ${P(y0)} ${mid} ${P(y1)} ${x1} ${P(y1)} L${x1} ${P(y1 + h)} C${mid} ${P(y1 + h)} ${mid} ${P(y0 + h)} ${x0} ${P(y0 + h)} Z" fill="${c[f.s]}" opacity=".36"/>`;
+  });
+  ['Input 1', 'Input 2', 'Input 3'].forEach((n, i) => {
+    const h = srcTotals[i] * scale;
+    s += `<rect x="${x0 - 14}" y="${P(srcY[i])}" width="14" height="${P(h)}" rx="2" fill="${c[i]}"/>`;
+    s += T(x0 - 20, srcY[i] + h / 2 + 3, n, { anchor: 'end', size: 8, opacity: 0.62 });
+  });
+  ['Stage A', 'Stage B', 'Stage C'].forEach((n, i) => {
+    const h = tgtTotals[i] * scale;
+    s += `<rect x="${x1}" y="${P(tgtY[i])}" width="14" height="${P(h)}" rx="2" fill="${c[(i + 1) % 3]}"/>`;
+    s += T(x1 + 20, tgtY[i] + h / 2 + 3, n, { size: 8, opacity: 0.62 });
+  });
+  return s;
+};
+
+/* 16. 瀑布图 */
+RENDERERS.waterfall = ({ c }) => {
+  const deltas = [12, 9, -7, 5, -4];
+  const labels = ['A', 'B', 'C', 'D', 'E', 'Total'];
+  const total = deltas.reduce((a, b) => a + b, 0);
+  const Y = v => 182 - v * 5.6;
+  const slot = 260 / 6, bw = 26;
+  let s = '', run = 0;
+  [0, 8, 16, 24].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(37, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="182" x2="302" y2="182" class="axis"/>`;
+  const centers = [];
+  deltas.forEach((d, i) => {
+    const x = 48 + i * slot + (slot - bw) / 2, cx = x + bw / 2;
+    centers.push(cx);
+    const top = d >= 0 ? run + d : run, bottom = d >= 0 ? run : run + d;
+    s += `<rect x="${P(x)}" y="${P(Y(top))}" width="${bw}" height="${P(Y(bottom) - Y(top))}" rx="3" fill="${d >= 0 ? c[0] : c[1]}"/>`;
+    s += T(cx, Y(top) - 6, (d > 0 ? '+' : '−') + Math.abs(d), { anchor: 'middle', size: 8.5, opacity: 0.72, weight: 600 });
+    if (i < deltas.length - 1) {
+      s += `<line x1="${cx + bw / 2}" y1="${P(Y(run + d))}" x2="${cx + slot - bw / 2}" y2="${P(Y(run + d))}" stroke="currentColor" opacity=".3" stroke-dasharray="3 3" stroke-width="1"/>`;
+    }
+    run += d;
+  });
+  const lx = 48 + 5 * slot + (slot - bw) / 2, lcx = lx + bw / 2;
+  s += `<rect x="${P(lx)}" y="${P(Y(total))}" width="${bw}" height="${P(Y(0) - Y(total))}" rx="3" fill="${c[2]}"/>`;
+  s += T(lcx, Y(total) - 6, total, { anchor: 'middle', size: 8.5, opacity: 0.72, weight: 600 });
+  labels.forEach((l, i) => s += T(48 + i * slot + slot / 2, 198, l, { anchor: 'middle', size: 8.5, opacity: 0.55 }));
+  return s;
+};
+
+/* 17. 雷达图 */
+RENDERERS.radar = ({ c }) => {
+  const cx = 160, cy = 114, R = 68;
+  const metrics = ['准确', '速度', '稳健', '成本', '可解释'];
+  const A = [0.9, 0.72, 0.85, 0.6, 0.78], B = [0.62, 0.82, 0.58, 0.75, 0.5];
+  const n = metrics.length;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v, cy + Math.sin(ang(i)) * R * v];
+  let s = '';
+  [0.25, 0.5, 0.75, 1].forEach(r => {
+    const pts = Array.from({ length: n }, (_, i) => pt(i, r));
+    s += `<polygon points="${pts.map(p => P(p[0]) + ',' + P(p[1])).join(' ')}" fill="none" stroke="currentColor" opacity="${r === 1 ? 0.28 : 0.12}" stroke-width="1"/>`;
+  });
+  for (let i = 0; i < n; i++) {
+    const p = pt(i, 1);
+    s += `<line x1="${cx}" y1="${cy}" x2="${P(p[0])}" y2="${P(p[1])}" stroke="currentColor" opacity=".15"/>`;
+    const lp = pt(i, 1.24);
+    const anchor = Math.abs(lp[0] - cx) < 6 ? 'middle' : lp[0] > cx ? 'start' : 'end';
+    s += T(lp[0], lp[1] + 3, metrics[i], { anchor, size: 8.5, opacity: 0.65 });
+  }
+  [A, B].forEach((vals, i) => {
+    const pts = vals.map((v, k) => pt(k, v));
+    s += `<polygon points="${pts.map(p => P(p[0]) + ',' + P(p[1])).join(' ')}" fill="${c[i]}" opacity=".22" stroke="${c[i]}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    pts.forEach(p => s += `<circle cx="${P(p[0])}" cy="${P(p[1])}" r="2.6" fill="${c[i]}" stroke="var(--panel)" stroke-width=".8"/>`);
+  });
+  s += `<rect x="52" y="204" width="8" height="8" rx="2" fill="${c[0]}"/>` + T(64, 211, 'Method A', { size: 8, opacity: 0.7 });
+  s += `<rect x="132" y="204" width="8" height="8" rx="2" fill="${c[1]}"/>` + T(144, 211, 'Method B', { size: 8, opacity: 0.7 });
+  return s;
+};
+
+/* 18. 聚类热图 */
+RENDERERS.heatmap = ({ seqList }) => {
+  const rows = [
+    [.10, .22, .35, .48, .62, .74, .85, .95],
+    [.14, .28, .30, .52, .58, .70, .80, .90],
+    [.30, .42, .50, .46, .64, .60, .72, .82],
+    [.55, .62, .58, .40, .35, .52, .66, .76],
+    [.20, .30, .16, .28, .42, .38, .50, .58],
+    [.36, .48, .40, .70, .78, .84, .88, .96]
+  ];
+  const x0 = 64, y0 = 24, cw = 29.5, ch = 25.5;
+  const seq = gradientSampler(seqList);
+  let s = '';
+  for (let j = 0; j < 8; j++) s += T(x0 + j * cw + cw / 2, 16, 'C' + (j + 1), { anchor: 'middle', size: 8, opacity: 0.5 });
+  for (let i = 0; i < rows.length; i++) {
+    s += T(x0 - 6, y0 + i * ch + ch / 2 + 3, 'R' + (i + 1), { anchor: 'end', size: 8, opacity: 0.5 });
+    for (let j = 0; j < 8; j++) {
+      s += `<rect x="${P(x0 + j * cw + 1)}" y="${P(y0 + i * ch + 1)}" width="${P(cw - 2)}" height="${P(ch - 2)}" rx="2" fill="${seq(rows[i][j])}"/>`;
+    }
+  }
+  s += `<defs><linearGradient id="hm-grad">${seqList.map((col, i) => `<stop offset="${(i / (seqList.length - 1) * 100).toFixed(0)}%" stop-color="${col}"/>`).join('')}</linearGradient></defs>`;
+  s += `<rect x="176" y="199" width="124" height="6" rx="3" fill="url(#hm-grad)"/>`;
+  s += T(170, 205, 'low', { anchor: 'end', size: 8, opacity: 0.45 });
+  s += T(304, 205, 'high', { anchor: 'end', size: 8, opacity: 0.45 });
+  return s;
+};
+
+/* 19. 火山图 */
+RENDERERS.volcano = ({ c }) => {
+  const rnd = lcg(61);
+  const X = x => 166 + x * 47, Y = y => 176 - y * 24.5;
+  let s = '';
+  [-2, -1, 0, 1, 2].forEach(v => {
+    s += `<line x1="${P(X(v))}" x2="${P(X(v))}" y1="28" y2="176" class="grid"/>`;
+    s += T(X(v), 190, v, { anchor: 'middle', size: 8, opacity: 0.45 });
+  });
+  [0, 2, 4].forEach(v => {
+    s += `<line x1="52" x2="284" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(47, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="52" y1="176" x2="284" y2="176" class="axis"/>`;
+  s += `<line x1="${P(X(1))}" x2="${P(X(1))}" y1="28" y2="176" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>`;
+  s += `<line x1="${P(X(-1))}" x2="${P(X(-1))}" y1="28" y2="176" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>`;
+  s += `<line x1="52" x2="284" y1="${P(Y(1.3))}" y2="${P(Y(1.3))}" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>`;
+  const pts = [];
+  for (let i = 0; i < 95; i++) {
+    const x = (rnd() - 0.5) * 5.0;
+    const y = Math.pow(rnd(), 1.5) * 5.6;
+    pts.push([x, y]);
+  }
+  pts.forEach(([x, y]) => {
+    const up = x > 1 && y > 1.3, dn = x < -1 && y > 1.3;
+    const col = up ? c[0] : dn ? c[1] : 'currentColor';
+    const op = up || dn ? 0.9 : 0.28;
+    s += `<circle cx="${P(X(x))}" cy="${P(Y(y))}" r="${up || dn ? 2.9 : 2.3}" fill="${col}" opacity="${op}"/>`;
+  });
+  s += T(168, 205, 'log₂ fold change', { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  s += T(14, 104, '−log₁₀ P', { size: 8.5, opacity: 0.55, rotate: -90 });
+  s += `<circle cx="238" cy="14" r="3.2" fill="${c[0]}"/>` + T(245, 17, 'Up', { size: 8, opacity: 0.65 });
+  s += `<circle cx="272" cy="14" r="3.2" fill="${c[1]}"/>` + T(279, 17, 'Down', { size: 8, opacity: 0.65 });
+  return s;
+};
+
+/* 20. PCA / UMAP 散点图 */
+RENDERERS.pca = ({ c }) => {
+  const rnd = lcg(71);
+  const clusters = [[116, 74, 34, 24], [184, 112, 36, 28], [228, 62, 30, 22]];
+  let s = '';
+  s += `<line x1="50" y1="178" x2="302" y2="178" class="axis"/>`;
+  s += `<line x1="50" y1="178" x2="50" y2="30" class="axis"/>`;
+  s += `<line x1="50" y1="178" x2="122" y2="178" stroke="currentColor" opacity=".45" stroke-width="1.2"/>`;
+  s += `<polygon points="122,178 116,175 116,181" fill="currentColor" opacity=".45"/>`;
+  s += `<line x1="50" y1="178" x2="50" y2="106" stroke="currentColor" opacity=".45" stroke-width="1.2"/>`;
+  s += `<polygon points="50,106 47,112 53,112" fill="currentColor" opacity=".45"/>`;
+  s += T(126, 172, 'PC1 (42%)', { size: 8, opacity: 0.55 });
+  s += T(58, 110, 'PC2 (19%)', { size: 8, opacity: 0.55 });
+  clusters.forEach((cl, i) => {
+    s += `<ellipse cx="${cl[0]}" cy="${cl[1]}" rx="${cl[2]}" ry="${cl[3]}" fill="${c[i]}" opacity=".13"/>`;
+    for (let k = 0; k < 14; k++) {
+      const x = cl[0] + gaussian(rnd) * cl[2] * 0.58;
+      const y = cl[1] + gaussian(rnd) * cl[3] * 0.58;
+      s += `<circle cx="${P(x)}" cy="${P(Math.max(28, Math.min(174, y)))}" r="3" fill="${c[i]}" opacity=".86" stroke="var(--panel)" stroke-width=".7"/>`;
+    }
+  });
+  ['Cluster 1', 'Cluster 2', 'Cluster 3'].forEach((n, i) => {
+    const x = 60 + i * 84;
+    s += `<circle cx="${x}" cy="205" r="4" fill="${c[i]}"/>` + T(x + 9, 208, n, { size: 8, opacity: 0.68 });
+  });
+  return s;
+};
+
+/* 21. 相关性矩阵 */
+RENDERERS.correlogram = ({ div, c }) => {
+  const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const v = [
+    [1, .82, .35, -.42, .18, -.65],
+    [.82, 1, .55, -.28, .61, -.12],
+    [.35, .55, 1, .25, -.5, .33],
+    [-.42, -.28, .25, 1, .44, -.72],
+    [.18, .61, -.5, .44, 1, .2],
+    [-.65, -.12, .33, -.72, .2, 1]
+  ];
+  const cell = 30, x0 = 70, y0 = 20;
+  let s = '';
+  for (let i = 0; i < 6; i++) {
+    s += T(x0 + i * cell + cell / 2, 15, labels[i], { anchor: 'middle', size: 8.5, opacity: 0.55 });
+    s += T(x0 - 6, y0 + i * cell + cell / 2 + 3, labels[i], { anchor: 'end', size: 8.5, opacity: 0.55 });
+    for (let j = 0; j < 6; j++) {
+      const val = v[i][j];
+      const cx = x0 + j * cell + cell / 2, cy = y0 + i * cell + cell / 2;
+      s += `<rect x="${x0 + j * cell}" y="${y0 + i * cell}" width="${cell}" height="${cell}" fill="none" stroke="currentColor" opacity=".08"/>`;
+      if (i === j) {
+        s += `<circle cx="${cx}" cy="${cy}" r="3" fill="currentColor" opacity=".3"/>`;
+      } else {
+        s += `<circle cx="${cx}" cy="${cy}" r="${P(3 + Math.abs(val) * 11)}" fill="${div((val + 1) / 2)}" opacity=".93"/>`;
+      }
+    }
+  }
+  s += T(160, 212, '−1', { anchor: 'middle', size: 8, opacity: 0.4 });
+  s += `<circle cx="160" cy="205" r="2" fill="${div(0)}" opacity=".4"/>`;
+  s += T(174, 208, 'Pearson r', { size: 8, opacity: 0.45 });
+  return s;
+};
+
+/* 22. 森林图 */
+RENDERERS.forest = ({ c }) => {
+  const rows = [
+    ['Study A', 0.78, 0.62, 0.98], ['Study B', 0.92, 0.70, 1.21], ['Study C', 0.65, 0.48, 0.88],
+    ['Study D', 1.05, 0.80, 1.38], ['Study E', 0.74, 0.55, 1.00], ['Study F', 0.88, 0.68, 1.14]
+  ];
+  const overall = [0.82, 0.72, 0.94];
+  const lo = Math.log(0.4), hi = Math.log(1.6);
+  const X = v => 112 + (Math.log(v) - lo) / (hi - lo) * 160;
+  let s = '';
+  [0.5, 0.75, 1, 1.25, 1.5].forEach(t => {
+    s += `<line x1="${P(X(t))}" x2="${P(X(t))}" y1="24" y2="172" class="grid"/>`;
+    s += T(X(t), 186, t, { anchor: 'middle', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="${P(X(1))}" x2="${P(X(1))}" y1="24" y2="172" stroke="currentColor" opacity=".4" stroke-dasharray="4 3"/>`;
+  s += `<line x1="104" y1="172" x2="280" y2="172" class="axis"/>`;
+  rows.forEach((r, i) => {
+    const y = 36 + i * 20;
+    s += T(96, y + 3, r[0], { anchor: 'end', size: 8.5, opacity: 0.68 });
+    s += `<line x1="${P(X(r[2]))}" y1="${y}" x2="${P(X(r[3]))}" y2="${y}" stroke="${c[0]}" stroke-width="1.5"/>`;
+    s += `<rect x="${P(X(r[1]) - 3.5)}" y="${y - 3.5}" width="7" height="7" rx="1" fill="${c[0]}"/>`;
+  });
+  const oy = 158;
+  s += T(96, oy + 3, 'Overall', { anchor: 'end', size: 8.5, opacity: 0.8, weight: 700 });
+  s += `<polygon points="${P(X(overall[1]))},${oy} ${P(X(overall[0]))},${oy - 7} ${P(X(overall[2]))},${oy} ${P(X(overall[0]))},${oy + 7}" fill="${c[1]}"/>`;
+  s += T(164, 206, 'Hazard ratio (95% CI)', { anchor: 'middle', size: 8.5, opacity: 0.55 });
+  s += T(276, 18, 'Favours treatment ← → Favours control', { anchor: 'end', size: 7.5, opacity: 0.45 });
+  return s;
+};
+
+/* 23. Kaplan–Meier 生存曲线 */
+RENDERERS.survival = ({ c }) => {
+  const curves = [
+    ['Low', [1, .93, .88, .82, .78, .72, .68, .62]],
+    ['Mid', [1, .95, .86, .78, .70, .60, .54, .47]],
+    ['High', [1, .80, .64, .52, .44, .32, .24, .16]]
+  ];
+  const X = i => 44 + i * 37, Y = v => 182 - v * 148;
+  let s = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+    s += `<line x1="42" x2="302" y1="${P(Y(v))}" y2="${P(Y(v))}" class="grid"/>` + T(37, Y(v) + 3, v, { anchor: 'end', size: 8, opacity: 0.45 });
+  });
+  s += `<line x1="42" y1="182" x2="302" y2="182" class="axis"/>`;
+  [0, 20, 40, 60].forEach(m => s += T(X(m / 10), 197, m, { anchor: 'middle', size: 8, opacity: 0.5 }));
+  s += T(172, 210, 'Months', { anchor: 'middle', size: 8.5, opacity: 0.5 });
+  curves.forEach(([name, vals], i) => {
+    let d = `M${X(0)} ${P(Y(vals[0]))}`;
+    for (let k = 1; k < vals.length; k++) d += ` H${X(k)} V${P(Y(vals[k]))}`;
+    s += `<path d="${d}" fill="none" stroke="${c[i]}" stroke-width="2" stroke-linejoin="round"/>`;
+    [3, 5, 7].forEach(k => {
+      if (k < vals.length) s += `<line x1="${X(k)}" y1="${P(Y(vals[k]) - 3)}" x2="${X(k)}" y2="${P(Y(vals[k]) + 3)}" stroke="${c[i]}" stroke-width="1.2"/>`;
+    });
+  });
+  curves.forEach(([name], i) => {
+    const x = 46 + i * 70;
+    s += `<line x1="${x}" y1="18" x2="${x + 14}" y2="18" stroke="${c[i]}" stroke-width="2"/>`;
+    s += T(x + 18, 21, name, { size: 8, opacity: 0.65 });
+  });
+  return s;
+};
+
+/* 24. 网络图 */
+RENDERERS.network = ({ c }) => {
+  const nodes = [
+    ['TP53', .22, .22, 0], ['BRCA1', .12, .52, 0], ['ATM', .30, .50, 0],
+    ['EGFR', .58, .18, 1], ['KRAS', .72, .32, 1], ['ERBB2', .60, .40, 1],
+    ['CDK2', .44, .70, 2], ['CCNE1', .60, .82, 2], ['RB1', .30, .84, 2],
+    ['MYC', .84, .66, 3], ['PTEN', .78, .86, 3]
+  ];
+  const idx = Object.fromEntries(nodes.map((n, i) => [n[0], i]));
+  const edges = [
+    ['TP53', 'BRCA1'], ['TP53', 'ATM'], ['BRCA1', 'ATM'], ['TP53', 'CDK2'], ['TP53', 'EGFR'],
+    ['EGFR', 'KRAS'], ['EGFR', 'ERBB2'], ['KRAS', 'ERBB2'], ['ERBB2', 'MYC'],
+    ['CDK2', 'CCNE1'], ['CDK2', 'RB1'], ['CCNE1', 'RB1'], ['CDK2', 'ATM'],
+    ['MYC', 'PTEN'], ['MYC', 'CCNE1'], ['PTEN', 'RB1']
+  ];
+  const pos = nodes.map(n => [30 + n[1] * 258, 22 + n[2] * 158]);
+  let s = '';
+  edges.forEach(([a, b]) => {
+    const p = pos[idx[a]], q = pos[idx[b]];
+    s += `<line x1="${P(p[0])}" y1="${P(p[1])}" x2="${P(q[0])}" y2="${P(q[1])}" stroke="currentColor" opacity=".2" stroke-width="1.3"/>`;
+  });
+  nodes.forEach((n, i) => {
+    s += `<circle cx="${P(pos[i][0])}" cy="${P(pos[i][1])}" r="9" fill="${c[n[3]]}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    s += T(pos[i][0], pos[i][1] + 19, n[0], { anchor: 'middle', size: 7.5, opacity: 0.66 });
+  });
+  ['Module 1', 'Module 2', 'Module 3', 'Module 4'].forEach((n, i) => {
+    const x = 44 + i * 70;
+    s += `<circle cx="${x}" cy="206" r="4.5" fill="${c[i]}"/>` + T(x + 9, 209, n, { size: 8, opacity: 0.64 });
+  });
+  return s;
+};
+
+/* 统一渲染入口 */
+function renderFigureSVG(fig, ctx) {
+  const body = RENDERERS[fig.id] ? RENDERERS[fig.id](ctx) : '';
+  return `<svg viewBox="0 0 ${FV.w} ${FV.h}" class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${fig.name}">${body}</svg>`;
+}
+
+</script>
+<script>
+/* 科研绘图图谱 · 配色色卡库 —— 交互层 */
+(function () {
+  'use strict';
+
+  /* ───────────── 基础工具 ───────────── */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const TYPE_LABEL = { categorical: '分类色', sequential: '顺序色', diverging: '发散色' };
+  const ROLE_LABEL = { categorical: '分类色（每类一色，离散）', sequential: '顺序色（连续渐变）', diverging: '发散色（以中点为界）' };
+
+  const LS = { mine: 'rfa.mine.v1', theme: 'rfa.theme.v1', hist: 'rfa.hist.v1' };
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+    },
+    set(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 忽略隐私模式写入失败 */ }
+    }
+  };
+
+  let mine = store.get(LS.mine, []);
+  let history = store.get(LS.hist, []);
+  let draft = [];
+  let toastTimer = null;
+  const state = {
+    view: 'palettes', palId: 'npg', palType: 'all', palTag: '全部', palQuery: '',
+    figCat: '全部', figQuery: '', cvd: 'none', picked: '#FFFFFF'
+  };
+
+  function allPalettes() { return PALETTES.concat(mine); }
+  function paletteById(id) { return allPalettes().find(p => p.id === id) || PALETTES[0]; }
+  function currentPalette() { return paletteById(state.palId); }
+
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+  }
+
+  async function copyText(text, okMsg) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* fallback */ }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+    }
+    toast(ok ? (okMsg || '已复制到剪贴板') : '复制失败，请手动选择复制');
+    return ok;
+  }
+
+  /* ───────────── 主题 ───────────── */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    store.set(LS.theme, theme);
+  }
+  const savedTheme = store.get(LS.theme, null);
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  /* ───────────── 视图切换 ───────────── */
+  function switchView(view) {
+    state.view = view;
+    $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+    $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('#tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab');
+    if (btn) switchView(btn.dataset.view);
+  });
+  $('.brand').addEventListener('click', e => { e.preventDefault(); switchView('palettes'); });
+
+  /* ───────────── Hero ───────────── */
+  function renderHero() {
+    const unique = new Set(PALETTES.flatMap(p => p.colors));
+    $('#heroStats').innerHTML = `
+      <div class="stat"><b>${PALETTES.length + mine.length}</b><span>套色卡</span></div>
+      <div class="stat"><b>${FIGURES.length}</b><span>种科研图表</span></div>
+      <div class="stat"><b>${unique.size}</b><span>个独立颜色</span></div>
+      <div class="stat"><b>4</b><span>种色觉模拟</span></div>`;
+    const picks = [
+      ...PALETTES.find(p => p.id === 'npg').colors.slice(0, 5),
+      ...PALETTES.find(p => p.id === 'okabe').colors.slice(0, 4),
+      ...PALETTES.find(p => p.id === 'viridis').colors.slice(2, 6),
+      ...PALETTES.find(p => p.id === 'rdbu').colors.slice(0, 3)
+    ];
+    $('#heroArt').innerHTML = picks.map(hex => `<div class="hero-tile" data-hex="${hex}" style="background:${hex}"></div>`).join('');
+  }
+
+  /* ───────────── 色卡卡片 ───────────── */
+  function isFaved(p) {
+    return mine.some(m => (m.from && m.from === p.id) || (m.colors.join() === p.colors.join()));
+  }
+
+  function paletteCardHTML(p, opts) {
+    opts = opts || {};
+    const active = p.id === state.palId;
+    const sw = p.colors.map(hex =>
+      `<button class="swatch" style="background:${hex}" data-copy="${hex}" aria-label="复制 ${hex}"><span class="hex">${hex}</span></button>`
+    ).join('');
+    const tags = (p.tags || []).slice(0, 4).map(t =>
+      `<span class="tag${t === '色盲友好' ? ' good' : t === '顶刊' ? ' hl' : ''}">${esc(t)}</span>`
+    ).join('');
+    const fav = isFaved(p);
+    const actions = opts.custom ? `
+      <button class="mini-btn primary" data-act="apply">${active ? '当前使用中' : '套用到图谱'}</button>
+      <button class="mini-btn" data-act="detail">预览</button>
+      <button class="mini-btn" data-act="copy">复制 HEX</button>
+      <button class="mini-btn icon" data-act="del" title="删除这套配色">删除</button>` : `
+      <button class="mini-btn primary" data-act="apply">${active ? '当前使用中' : '套用到图谱'}</button>
+      <button class="mini-btn" data-act="detail">预览 / 代码</button>
+      <button class="mini-btn" data-act="copy">复制 HEX</button>
+      <button class="mini-btn icon ${fav ? 'faved' : ''}" data-act="fav" title="${fav ? '取消收藏' : '加入我的配色'}">${fav ? '★' : '☆'}</button>`;
+    return `
+    <article class="pal-card${active ? ' active' : ''}" data-id="${esc(p.id)}">
+      <div class="pal-card-body">
+        <div class="card-head">
+          <div>
+            <h3>${esc(p.name)}</h3>
+            <p class="sub">${esc(p.source || '')}</p>
+          </div>
+          <span class="type-chip t-${p.type}">${TYPE_LABEL[p.type] || '分类色'}</span>
+        </div>
+        <div class="swatches">${sw}</div>
+        <p class="pal-note">${esc(p.note || '')}</p>
+        <div class="tags">${tags}</div>
+      </div>
+      <div class="card-actions">${actions}</div>
+    </article>`;
+  }
+
+  /* ───────────── 色卡库页 ───────────── */
+  function tagList() {
+    const preferred = ['顶刊', '色盲友好', '经典', '柔和', '高对比', '渐变', '发散', '现代', '医学', '印刷友好', '单色', '自然', '人文'];
+    const set = new Set();
+    PALETTES.forEach(p => (p.tags || []).forEach(t => set.add(t)));
+    const ordered = preferred.filter(t => set.has(t));
+    const rest = [...set].filter(t => !ordered.includes(t));
+    return ['全部', ...ordered, ...rest];
+  }
+
+  function renderTagChips() {
+    $('#palTagChips').innerHTML = tagList().map(t =>
+      `<button class="chip${state.palTag === t ? ' active' : ''}" data-tag="${t}">${t}</button>`
+    ).join('');
+  }
+
+  function filteredPalettes() {
+    const q = state.palQuery.trim().toLowerCase();
+    return PALETTES.filter(p => {
+      if (state.palType !== 'all' && p.type !== state.palType) return false;
+      if (state.palTag !== '全部' && !(p.tags || []).includes(state.palTag)) return false;
+      if (q) {
+        const hay = [p.name, p.zh, p.source, p.note, ...(p.tags || [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderPalettes() {
+    const list = filteredPalettes();
+    $('#paletteGrid').innerHTML = list.map(p => paletteCardHTML(p, { custom: false })).join('');
+    $('#palCount').textContent = `${list.length} 套`;
+    $('#palEmpty').hidden = list.length !== 0;
+  }
+
+  $('#palSearch').addEventListener('input', e => { state.palQuery = e.target.value; renderPalettes(); });
+  $('#palTypeSeg').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-type]');
+    if (!btn) return;
+    state.palType = btn.dataset.type;
+    $$('#palTypeSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    renderPalettes();
+  });
+  $('#palTagChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    state.palTag = btn.dataset.tag;
+    renderTagChips();
+    renderPalettes();
+  });
+
+  function setCurrentPalette(id) {
+    state.palId = id;
+    updateAtlas();
+    renderPalettes();
+    renderMine();
+    renderFigureGrid();
+  }
+
+  function handleCardClick(e) {
+    const sw = e.target.closest('.swatch');
+    if (sw) { copyText(sw.dataset.copy, `已复制 ${sw.dataset.copy}`); return; }
+    const actBtn = e.target.closest('[data-act]');
+    if (!actBtn) return;
+    const card = actBtn.closest('.pal-card');
+    if (!card) return;
+    const id = card.dataset.id;
+    const p = paletteById(id);
+    const act = actBtn.dataset.act;
+    if (act === 'apply') {
+      setCurrentPalette(id);
+      toast(`已套用「${p.name}」，可在「绘图图谱」查看效果`);
+    } else if (act === 'detail') {
+      openPaletteModal(id);
+    } else if (act === 'copy') {
+      copyText(p.colors.join(', '), `已复制「${p.name}」整套 HEX`);
+    } else if (act === 'fav') {
+      toggleFavorite(p);
+    } else if (act === 'del') {
+      mine = mine.filter(m => m.id !== id);
+      store.set(LS.mine, mine);
+      if (state.palId === id) state.palId = 'npg';
+      renderAllAfterMineChange();
+      toast('已删除');
+    }
+  }
+  $('#paletteGrid').addEventListener('click', handleCardClick);
+  $('#mineGrid').addEventListener('click', handleCardClick);
+
+  function toggleFavorite(p) {
+    if (isFaved(p)) {
+      mine = mine.filter(m => !((m.from && m.from === p.id) || m.colors.join() === p.colors.join()));
+      toast('已取消收藏');
+    } else {
+      mine.unshift({
+        id: 'my-' + Date.now().toString(36) + Math.floor(Math.random() * 999).toString(36),
+        name: p.name + ' · 收藏', type: p.type, tags: ['收藏', ...(p.tags || []).slice(0, 2)],
+        source: p.source, note: p.note, colors: p.colors.slice(), custom: true, from: p.id
+      });
+      toast(`已加入「我的配色」：${p.name}`);
+    }
+    store.set(LS.mine, mine);
+    renderAllAfterMineChange();
+  }
+
+  function renderAllAfterMineChange() {
+    updateAtlas();
+    renderPalettes();
+    renderMine();
+    renderHero();
+  }
+
+  /* ───────────── 色卡详情弹窗 ───────────── */
+  const PREVIEW_SET = {
+    categorical: [['line', '折线图'], ['bar', '柱状图'], ['donut', '环形图'], ['network', '网络图']],
+    sequential: [['heatmap', '热图'], ['area', '面积图'], ['density', '密度图'], ['histogram', '直方图']],
+    diverging: [['heatmap', '热图'], ['correlogram', '相关矩阵'], ['volcano', '火山图'], ['pca', '降维散点']]
+  };
+
+  function fmtList(list, perLine) {
+    const rows = [];
+    for (let i = 0; i < list.length; i += perLine) rows.push(list.slice(i, i + perLine).join(', '));
+    return rows.join(',\n');
+  }
+
+  function paletteCode(p) {
+    const hexes = p.colors.map(c => `'${c}'`);
+    const pyList = fmtList(hexes, 6);
+    const rList = fmtList(p.colors.map(c => `"${c}"`), 6);
+    let python;
+    if (p.type === 'categorical') {
+      python = `PALETTE = [\n${pyList.replace(/'/g, "'")}\n]\n\nimport matplotlib.pyplot as plt\nplt.rcParams['axes.prop_cycle'] = plt.cycler(color=PALETTE)`;
+    } else {
+      python = `PALETTE = [\n${pyList}\n]\n\nfrom matplotlib.colors import LinearSegmentedColormap\ncmap = LinearSegmentedColormap.from_list('my_cmap', PALETTE)`;
+    }
+    let r;
+    if (p.type === 'categorical') {
+      r = `library(ggplot2)\npal <- c(\n${rList}\n)\nscale_color_manual(values = pal)`;
+    } else {
+      r = `library(ggplot2)\npal <- c(\n${rList}\n)\nscale_fill_gradientn(colours = pal)`;
+    }
+    const css = `:root {\n${p.colors.map((c, i) => `  --pal-${i + 1}: ${c};`).join('\n')}\n}`;
+    return { python, r, css };
+  }
+
+  function openPaletteModal(id) {
+    const p = paletteById(id);
+    const ctx = buildCtx(p);
+    const previews = PREVIEW_SET[p.type] || PREVIEW_SET.categorical;
+    const prevHTML = previews.map(([fid, cap]) => {
+      const fig = FIGURES.find(f => f.id === fid);
+      return `<div class="pm-prev">${renderFigureSVG(fig, ctx)}<div class="cap">${cap}</div></div>`;
+    }).join('');
+    const swatches = p.colors.map(hex => {
+      const rgb = hex2rgb(hex);
+      return `<div class="pm-swat">
+        <div class="big" style="background:${hex}"></div>
+        <div class="meta">
+          <div class="hex">${hex}<button data-copy-mini="${hex}" title="复制">复制</button></div>
+          <div class="rgb">rgb(${rgb.join(', ')})</div>
+        </div>
+      </div>`;
+    }).join('');
+    const dE = minPairwiseDelta(p);
+    const stats = [
+      `<span class="pm-stat"><b>${p.colors.length}</b> 色</span>`,
+      `<span class="pm-stat">${TYPE_LABEL[p.type]}</span>`
+    ];
+    if (dE != null) {
+      const grade = dE >= 22 ? ['#2e7d55', '区分度优秀'] : dE >= 12 ? ['#b07a1a', '区分度良好'] : ['#c0392b', '部分颜色偏近'];
+      stats.push(`<span class="pm-stat"><i class="dot" style="background:${grade[0]}"></i>最小色差 ΔE <b>${dE.toFixed(1)}</b> · ${grade[1]}</span>`);
+    }
+    if ((p.tags || []).includes('色盲友好')) stats.push(`<span class="pm-stat"><i class="dot" style="background:#2e7d55"></i>色觉友好标注</span>`);
+    stats.push(`<span class="pm-stat">来源 · ${esc(p.source || '自建')}</span>`);
+
+    const code = paletteCode(p);
+    const fav = isFaved(p);
+    const html = `
+      <div class="md-head">
+        <div>
+          <h2>${esc(p.name)}</h2>
+          <p class="md-sub">${esc(p.zh || '')}${p.zh ? ' · ' : ''}${esc(p.source || '')}</p>
+        </div>
+        <span class="type-chip t-${p.type}">${TYPE_LABEL[p.type]}</span>
+      </div>
+      <p class="md-note">${esc(p.note || '')}</p>
+      <div class="pm-swatches">${swatches}</div>
+      <div class="pm-stats">${stats.join('')}</div>
+      <div class="md-section-title">套用到图表</div>
+      <div class="pm-previews">${prevHTML}</div>
+      <div class="md-section-title">复制代码</div>
+      <div class="code-grid">
+        <div class="code-card"><h4>Python · matplotlib</h4><button class="copy-code" data-copy-code="python">复制</button><pre id="code-py">${esc(code.python)}</pre></div>
+        <div class="code-card"><h4>R · ggplot2</h4><button class="copy-code" data-copy-code="r">复制</button><pre id="code-r">${esc(code.r)}</pre></div>
+        <div class="code-card"><h4>CSS Variables</h4><button class="copy-code" data-copy-code="css">复制</button><pre id="code-css">${esc(code.css)}</pre></div>
+      </div>
+      <div class="md-actions">
+        <button class="btn primary" data-md-act="apply">套用到图谱</button>
+        <button class="btn ghost" data-md-act="copy-rgb">复制 RGB</button>
+        <button class="btn ghost" data-md-act="copy-json">复制 JSON</button>
+        <button class="btn ghost" data-md-act="fav">${fav ? '★ 已在我的配色' : '☆ 加入我的配色'}</button>
+      </div>`;
+    openModal(html);
+    const body = $('#modalBody');
+    body.dataset.palette = p.id;
+    body.querySelectorAll('[data-copy-mini]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyMini, `已复制 ${b.dataset.copyMini}`)));
+    body.querySelectorAll('.copy-code').forEach(b => b.addEventListener('click', () => {
+      const which = b.dataset.copyCode;
+      copyText(which === 'python' ? code.python : which === 'r' ? code.r : code.css, '代码已复制');
+    }));
+    body.querySelectorAll('[data-md-act]').forEach(b => b.addEventListener('click', () => {
+      const act = b.dataset.mdAct;
+      if (act === 'apply') { setCurrentPalette(p.id); closeModal(); switchView('figures'); toast(`已套用「${p.name}」`); }
+      else if (act === 'copy-rgb') copyText(p.colors.map(c => `rgb(${hex2rgb(c).join(', ')})`).join(', '), '已复制整套 RGB');
+      else if (act === 'copy-json') copyText(JSON.stringify(p, null, 2), '已复制 JSON');
+      else if (act === 'fav') { toggleFavorite(p); b.textContent = isFaved(p) ? '★ 已在我的配色' : '☆ 加入我的配色'; }
+    }));
+  }
+
+  /* ───────────── 弹窗基础 ───────────── */
+  const modal = $('#modal');
+  function openModal(html) {
+    $('#modalBody').innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('.modal-panel', modal).scrollTop = 0;
+    const closeBtn = $('.modal-close', modal);
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    $('#modalBody').innerHTML = '';
+  }
+  modal.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  /* ───────────── 绘图图谱页 ───────────── */
+  function updateAtlas() {
+    const sel = $('#curSelect');
+    let opts = '<optgroup label="内置色卡">' + PALETTES.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') + '</optgroup>';
+    if (mine.length) {
+      opts += '<optgroup label="我的配色">' + mine.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') + '</optgroup>';
+    }
+    sel.innerHTML = opts;
+    const cur = currentPalette();
+    sel.value = cur.id;
+    const stripeColors = cur.colors.length > 8 ? resampleList(cur.colors, 8) : cur.colors;
+    $('#curStripe').innerHTML = stripeColors.map(c => `<i style="background:${c}"></i>`).join('');
+  }
+
+  function renderFigCatChips() {
+    $('#figCatChips').innerHTML = FIGURE_CATEGORIES.map(c =>
+      `<button class="chip${state.figCat === c ? ' active' : ''}" data-cat="${c}">${c}</button>`
+    ).join('');
+  }
+
+  function renderFigureGrid() {
+    const q = state.figQuery.trim().toLowerCase();
+    const list = FIGURES.filter(f => {
+      if (state.figCat !== '全部' && f.cat !== state.figCat) return false;
+      if (q) {
+        const hay = [f.name, f.en, f.cat, f.use, ...(f.tags || [])].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const ctx = buildCtx(currentPalette());
+    $('#figureGrid').innerHTML = list.map(f => `
+      <article class="fig-card" data-id="${f.id}" tabindex="0" role="button" aria-label="查看 ${esc(f.name)} 详情">
+        <div class="fig-preview">${renderFigureSVG(f, ctx)}</div>
+        <div class="fig-meta"><h3>${esc(f.name)}<span class="en">${esc(f.en)}</span></h3><span class="cat-chip">${f.cat}</span></div>
+        <p class="fig-use">${esc(f.use)}</p>
+        <div class="tags">${(f.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </article>`).join('');
+    $('#figCount').textContent = `${list.length} / ${FIGURES.length} 种`;
+    $('#figEmpty').hidden = list.length !== 0;
+  }
+
+  $('#curSelect').addEventListener('change', e => {
+    setCurrentPalette(e.target.value);
+    const p = paletteById(e.target.value);
+    toast(`已切换色卡：${p.name}`);
+  });
+  $('#cvdSeg').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-cvd]');
+    if (!btn) return;
+    state.cvd = btn.dataset.cvd;
+    $$('#cvdSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    document.body.classList.remove('cvd-protan', 'cvd-deutan', 'cvd-tritan');
+    if (state.cvd !== 'none') document.body.classList.add('cvd-' + state.cvd);
+  });
+  $('#figCatChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    state.figCat = btn.dataset.cat;
+    renderFigCatChips();
+    renderFigureGrid();
+  });
+  $('#figSearch').addEventListener('input', e => { state.figQuery = e.target.value; renderFigureGrid(); });
+  $('#figureGrid').addEventListener('click', e => {
+    const card = e.target.closest('.fig-card');
+    if (card) openFigureModal(card.dataset.id);
+  });
+  $('#figureGrid').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.fig-card');
+    if (card) { e.preventDefault(); openFigureModal(card.dataset.id); }
+  });
+
+  function openFigureModal(id) {
+    const f = FIGURES.find(x => x.id === id);
+    if (!f) return;
+    const p = currentPalette();
+    const ctx = buildCtx(p);
+    const html = `
+      <div class="md-head">
+        <div>
+          <h2>${esc(f.name)}<span class="en">${esc(f.en)}</span></h2>
+          <p class="md-sub">${f.cat} · 当前色卡：${esc(p.name)}</p>
+        </div>
+        <span class="cat-chip">${f.cat}</span>
+      </div>
+      <div class="fig-hero">${renderFigureSVG(f, ctx)}</div>
+      <div class="info-grid">
+        <div class="info-item"><h4>适用场景</h4><p>${esc(f.use)}</p></div>
+        <div class="info-item"><h4>数据形态</h4><p>${esc(f.data)}</p></div>
+        <div class="info-item"><h4>推荐色卡类型</h4><p>${ROLE_LABEL[f.role] || ROLE_LABEL.categorical}</p></div>
+        <div class="info-item"><h4>常见误区</h4><p>${esc(f.pitfall)}</p></div>
+        <div class="info-item wide"><h4>设计要点</h4><ul>${(f.tips || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      </div>
+      <div class="md-section-title">Python 示例</div>
+      <div class="code-card"><h4>matplotlib / seaborn</h4><button class="copy-code" data-copy-code="fig">复制代码</button><pre>${esc(f.code)}</pre></div>
+      <div class="md-actions">
+        <button class="btn ghost" data-md-act="close-fig">关闭</button>
+      </div>`;
+    openModal(html);
+    const body = $('#modalBody');
+    const cb = body.querySelector('.copy-code');
+    if (cb) cb.addEventListener('click', () => copyText(f.code, '代码已复制'));
+    const closeBtn = body.querySelector('[data-md-act="close-fig"]');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  }
+
+  /* ───────────── 图片取色器 ───────────── */
+  const dropZone = $('#dropZone');
+  const fileInput = $('#fileInput');
+  const pickCanvas = $('#pickCanvas');
+  const canvasWrap = $('#canvasWrap');
+  const extractBtn = $('#extractBtn');
+  let imageLoaded = false;
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files[0]) loadImageFile(fileInput.files[0]);
+    fileInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('drag'); }));
+  dropZone.addEventListener('drop', e => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadImageFile(file);
+  });
+  $('#resetImg').addEventListener('click', () => {
+    canvasWrap.hidden = true;
+    dropZone.hidden = false;
+    imageLoaded = false;
+    extractBtn.disabled = true;
+  });
+
+  function loadImageFile(file) {
+    if (!file.type.startsWith('image/')) { toast('请选择图片文件'); return; }
+    if (file.size > 20 * 1024 * 1024) { toast('图片不能超过 20 MB'); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const maxSide = 1400;
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      pickCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      pickCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = pickCanvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, pickCanvas.width, pickCanvas.height);
+      dropZone.hidden = true;
+      canvasWrap.hidden = false;
+      imageLoaded = true;
+      extractBtn.disabled = false;
+      $('#domColors').innerHTML = '<p class="hint">点击「提取主色」分析图片的代表色。</p>';
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast('图片加载失败，请换一张试试'); };
+    img.src = url;
+  }
+
+  pickCanvas.addEventListener('click', e => {
+    if (!imageLoaded) return;
+    const rect = pickCanvas.getBoundingClientRect();
+    const x = Math.min(pickCanvas.width - 1, Math.max(0, Math.floor((e.clientX - rect.left) * pickCanvas.width / rect.width)));
+    const y = Math.min(pickCanvas.height - 1, Math.max(0, Math.floor((e.clientY - rect.top) * pickCanvas.height / rect.height)));
+    const d = pickCanvas.getContext('2d').getImageData(x, y, 1, 1).data;
+    const hex = rgb2hex(d[0], d[1], d[2]);
+    setPicked(hex, true);
+  });
+
+  function setPicked(hex, addHistory) {
+    state.picked = hex;
+    const rgb = hex2rgb(hex);
+    $('#pickedSwatch').style.background = hex;
+    $('#pickedHex').textContent = hex;
+    $('#pickedRgb').textContent = `rgb(${rgb.join(', ')})`;
+    if (addHistory) {
+      history = [hex, ...history.filter(h => h !== hex)].slice(0, 24);
+      store.set(LS.hist, history);
+      renderHistory();
+    }
+  }
+  $('#copyPicked').addEventListener('click', () => copyText(state.picked, `已复制 ${state.picked}`));
+
+  function renderHistory() {
+    const box = $('#history');
+    if (!history.length) { box.innerHTML = '<p class="hint">还没有取色记录。</p>'; return; }
+    box.innerHTML = history.map(h => `<button class="his-dot" style="background:${h}" data-hex="${h}" title="${h}（点击复制）"></button>`).join('');
+  }
+  $('#history').addEventListener('click', e => {
+    const b = e.target.closest('.his-dot');
+    if (b) { setPicked(b.dataset.hex, false); copyText(b.dataset.hex, `已复制 ${b.dataset.hex}`); }
+  });
+  $('#clearHistory').addEventListener('click', () => { history = []; store.set(LS.hist, history); renderHistory(); });
+
+  function extractDominantColors(canvas, k) {
+    const size = 96;
+    const tmp = document.createElement('canvas');
+    const ratio = canvas.height / canvas.width;
+    tmp.width = size;
+    tmp.height = Math.max(1, Math.round(size * ratio));
+    const tctx = tmp.getContext('2d', { willReadFrequently: true });
+    tctx.drawImage(canvas, 0, 0, tmp.width, tmp.height);
+    const data = tctx.getImageData(0, 0, tmp.width, tmp.height).data;
+    const all = [], filtered = [];
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue;
+      const p = [data[i], data[i + 1], data[i + 2]];
+      all.push(p);
+      const lum = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+      if (lum < 0.96 && lum > 0.04) filtered.push(p);
+    }
+    const pts = filtered.length >= 60 ? filtered : all;
+    if (!pts.length) return [];
+    k = Math.min(k, pts.length);
+    const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+    const centers = [];
+    const mean = pts.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map(v => v / pts.length);
+    centers.push(pts.reduce((best, p) => dist2(p, mean) < dist2(best, mean) ? p : best, pts[0]).slice());
+    while (centers.length < k) {
+      let best = null, bestD = -1;
+      for (const p of pts) {
+        let d = Infinity;
+        for (const c of centers) d = Math.min(d, dist2(p, c));
+        if (d > bestD) { bestD = d; best = p; }
+      }
+      if (!best) break;
+      centers.push(best.slice());
+    }
+    const assign = new Array(pts.length).fill(0);
+    for (let iter = 0; iter < 10; iter++) {
+      const sums = centers.map(() => [0, 0, 0, 0]);
+      for (let i = 0; i < pts.length; i++) {
+        let bi = 0, bd = Infinity;
+        for (let c = 0; c < centers.length; c++) {
+          const d = dist2(pts[i], centers[c]);
+          if (d < bd) { bd = d; bi = c; }
+        }
+        assign[i] = bi;
+        const s = sums[bi];
+        s[0] += pts[i][0]; s[1] += pts[i][1]; s[2] += pts[i][2]; s[3]++;
+      }
+      sums.forEach((s, c) => { if (s[3]) centers[c] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+    }
+    const counts = centers.map(() => 0);
+    assign.forEach(i => counts[i]++);
+    const res = centers.map((c, i) => ({ hex: rgb2hex(c[0], c[1], c[2]), share: counts[i] / pts.length }));
+    return res.filter(r => r.share > 0.005).sort((a, b) => b.share - a.share);
+  }
+
+  extractBtn.addEventListener('click', () => {
+    if (!imageLoaded) return;
+    const list = extractDominantColors(pickCanvas, 6);
+    const box = $('#domColors');
+    if (!list.length) { box.innerHTML = '<p class="hint">没有提取到有效颜色。</p>'; return; }
+    box.innerHTML = list.map(item =>
+      `<button class="dom-swatch" style="background:${item.hex}" data-hex="${item.hex}" title="复制 ${item.hex}"></button>`
+    ).join('') + `<button class="btn small primary" id="saveDom">＋ 存为我的配色</button>`;
+    box.querySelectorAll('.dom-swatch').forEach(b => b.addEventListener('click', () => {
+      setPicked(b.dataset.hex, true);
+      copyText(b.dataset.hex, `已复制 ${b.dataset.hex}`);
+    }));
+    $('#saveDom').addEventListener('click', () => {
+      const d = new Date();
+      const stamp = `${d.getMonth() + 1}-${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      mine.unshift({
+        id: 'my-' + Date.now().toString(36) + Math.floor(Math.random() * 999).toString(36),
+        name: `图片取色 ${stamp}`, type: 'categorical', tags: ['取色'],
+        source: '图片取色器', note: '从上传图片中提取的代表色（K-means）。', colors: list.map(x => x.hex), custom: true
+      });
+      store.set(LS.mine, mine);
+      renderAllAfterMineChange();
+      toast('已保存到「我的配色」');
+    });
+  });
+
+  /* ───────────── 我的配色 ───────────── */
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+    const k = n => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return rgb2hex(f(0) * 255, f(8) * 255, f(4) * 255);
+  }
+
+  function randomPalette(n) {
+    n = n || 5;
+    const base = Math.random() * 360;
+    const schemes = [
+      [0, 28, 58, 200, 228, 160, 300, 120],
+      [0, 32, 64, 96, 128, 210, 240, 300],
+      [0, 16, 32, 190, 206, 222, 330, 45]
+    ];
+    const scheme = schemes[Math.floor(Math.random() * schemes.length)];
+    const lights = [36, 50, 64, 44, 58, 72, 50, 62];
+    return Array.from({ length: n }, (_, i) => hslToHex(base + scheme[i % scheme.length], 48 + Math.random() * 18, lights[i % lights.length] + (Math.random() * 8 - 4)));
+  }
+
+  function renderDraft() {
+    const box = $('#draftSwatches');
+    if (!draft.length) {
+      box.innerHTML = '<p class="hint">这里会显示你挑选的颜色（至少 2 个颜色才能保存，最多 12 个）。</p>';
+      return;
+    }
+    box.innerHTML = draft.map((hex, i) =>
+      `<span class="draft-chip" style="background:${hex}" title="${hex}"><button data-remove="${i}" aria-label="移除 ${hex}">✕</button></span>`
+    ).join('');
+    box.querySelectorAll('button[data-remove]').forEach(b => b.addEventListener('click', () => {
+      draft.splice(Number(b.dataset.remove), 1);
+      renderDraft();
+    }));
+  }
+
+  function renderMine() {
+    $('#mineGrid').innerHTML = mine.map(p => paletteCardHTML(p, { custom: true })).join('');
+    $('#mineEmpty').hidden = mine.length !== 0;
+    const badge = $('#mineCount');
+    badge.hidden = mine.length === 0;
+    badge.textContent = mine.length;
+    $('#mineTitleCount').textContent = mine.length ? `${mine.length} 套` : '';
+  }
+
+  $('#addColorBtn').addEventListener('click', () => {
+    const hex = $('#addColor').value.toUpperCase();
+    if (draft.length >= 12) { toast('最多添加 12 个颜色'); return; }
+    if (draft.includes(hex)) { toast('这个颜色已经在草稿里了'); return; }
+    draft.push(hex);
+    renderDraft();
+  });
+  $('#randBtn').addEventListener('click', () => {
+    draft = randomPalette(5);
+    renderDraft();
+    toast('已随机生成一组配色，可继续增删');
+  });
+  $('#clearDraft').addEventListener('click', () => { draft = []; renderDraft(); });
+  $('#saveDraft').addEventListener('click', () => {
+    if (draft.length < 2) { toast('至少需要 2 个颜色'); return; }
+    const nameInput = $('#newName');
+    const name = (nameInput.value.trim() || `我的配色 ${mine.length + 1}`).slice(0, 40);
+    mine.unshift({
+      id: 'my-' + Date.now().toString(36) + Math.floor(Math.random() * 999).toString(36),
+      name, type: 'categorical', tags: ['自建'], source: '我的配色', note: '自建配色方案。', colors: draft.slice(), custom: true
+    });
+    store.set(LS.mine, mine);
+    draft = [];
+    nameInput.value = '';
+    renderDraft();
+    renderAllAfterMineChange();
+    toast(`已保存「${name}」`);
+  });
+  $('#exportMine').addEventListener('click', () => {
+    if (!mine.length) { toast('还没有可导出的配色'); return; }
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), palettes: mine }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-palettes.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('已导出 my-palettes.json');
+  });
+
+  /* ───────────── 全局事件 & 初始化 ───────────── */
+  $('#themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  renderHero();
+  renderTagChips();
+  renderPalettes();
+  renderFigCatChips();
+  updateAtlas();
+  renderFigureGrid();
+  renderDraft();
+  renderMine();
+  renderHistory();
+  setPicked(state.picked, false);
+})();
+
+</script>
+</body>
+</html>
